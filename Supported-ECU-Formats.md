@@ -10,11 +10,11 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | ECUMaster EMU Pro | Full Support | `.csv` | Yes (from EMU Pro) |
 | Speeduino | Full Support | `.mlg` | No (native format) |
 | rusEFI | Full Support | `.mlg` | No (native format) |
-| MegaSquirt | Coming Soon | - | - |
-| AEM | Coming Soon | - | - |
-| MaxxECU | Coming Soon | - | - |
-| MoTeC | Coming Soon | - | - |
-| Link ECU | Coming Soon | - | - |
+| MegaSquirt | Coming Soon | - | Yes |
+| AEM | Coming Soon | - | Yes |
+| MaxxECU | Coming Soon | - | Yes |
+| MoTeC | Coming Soon | - | Yes |
+| Link ECU | Coming Soon | - | Yes |
 
 ---
 
