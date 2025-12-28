@@ -18,10 +18,12 @@
 
 - [[Troubleshooting]]
 - [[FAQ]]
+- [[Privacy]]
 
 ### Development
 
 - [[Development]]
+- [[Contributing]]
 
 ---
 
