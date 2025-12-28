@@ -1,5 +1,3 @@
-# Frequently Asked Questions
-
 Common questions about UltraLog.
 
 ---
@@ -12,7 +10,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 ### Is UltraLog free?
 
-Yes, UltraLog is free and open source under the MIT license. You can use it for personal or commercial purposes.
+Yes, UltraLog is free and open source under the AGPL-3.0 license. You can use it for personal or commercial purposes, with the requirement that modifications must be shared under the same license.
 
 ### What platforms does UltraLog support?
 
@@ -212,7 +210,7 @@ UltraLog is written in Rust using the egui/eframe GUI framework.
 
 ### Is UltraLog open source?
 
-Yes, UltraLog is open source under the MIT license. The source code is available at [GitHub](https://github.com/SomethingNew71/UltraLog).
+Yes, UltraLog is open source under the AGPL-3.0 license. The source code is available at [GitHub](https://github.com/SomethingNew71/UltraLog).
 
 ### Can I contribute to UltraLog?
 
@@ -220,7 +218,20 @@ Yes! Contributions are welcome. See [[Development]] for information on building 
 
 ### Does UltraLog send any data to the internet?
 
-No. UltraLog is completely offline. No data is sent anywhere. All processing happens locally on your computer.
+UltraLog sends **anonymous usage analytics** to help improve the application. This includes:
+
+- App version and platform (Windows/macOS/Linux)
+- ECU type when loading files (e.g., "Haltech")
+- Feature usage (exports, tool switches, playback)
+
+**What is NOT sent:**
+
+- Your log file data or contents
+- File names or paths
+- Any personal information
+- Channel names or values
+
+All analytics are anonymous with no persistent identifiers. See [[Privacy]] for complete details.
 
 ### Where does UltraLog store settings?
 
