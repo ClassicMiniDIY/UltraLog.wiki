@@ -1,3 +1,5 @@
+# Privacy & Analytics
+
 UltraLog respects your privacy while collecting minimal, anonymous usage data to help improve the application.
 
 ---
