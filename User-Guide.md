@@ -1,3 +1,5 @@
+# User Guide
+
 This comprehensive guide covers all features and functionality of UltraLog.
 
 ## Table of Contents

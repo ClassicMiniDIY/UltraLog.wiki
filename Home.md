@@ -4,31 +4,32 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 ## Quick Links
 
-| Getting Started | Reference | Support |
-|-----------------|-----------|---------|
-| [[Installation]] | [[Supported-ECU-Formats]] | [[Troubleshooting]] |
-| [[Getting-Started]] | [[Unit-Conversion]] | [[FAQ]] |
-| [[User-Guide]] | [[Field-Normalization]] | [[Development]] |
+| Getting Started     | Reference                 | Support             |
+| ------------------- | ------------------------- | ------------------- |
+| [[Installation]]    | [[Supported-ECU-Formats]] | [[Troubleshooting]] |
+| [[Getting-Started]] | [[Unit-Conversion]]       | [[FAQ]]             |
+| [[User-Guide]]      | [[Field-Normalization]]   | [[Development]]     |
 
 ## Key Features
 
 - **Multi-channel visualization** - Plot up to 10 data channels simultaneously
 - **High-performance** - LTTB downsampling handles millions of data points smoothly
-- **Multiple ECU support** - Haltech, ECUMaster EMU Pro, Speeduino/rusEFI
+- **Multiple ECU support** - Haltech, ECUMaster EMU Pro, RomRaider, Speeduino/rusEFI
 - **Cross-platform** - Windows, macOS, and Linux
 - **Unit conversion** - Metric/Imperial for temperature, pressure, speed, and more
 - **Accessibility** - Colorblind-friendly color palette
 
 ## Supported ECU Systems
 
-| ECU System | Status | File Format |
-|------------|--------|-------------|
-| Haltech | Full Support | CSV from NSP |
-| ECUMaster EMU Pro | Full Support | CSV export |
-| Speeduino / rusEFI | Full Support | MLG binary |
-| MegaSquirt | Coming Soon | - |
-| AEM | Coming Soon | - |
-| MoTeC | Coming Soon | - |
+| ECU System         | Status       | File Format     |
+| ------------------ | ------------ | --------------- |
+| Haltech            | Full Support | CSV from NSP    |
+| ECUMaster EMU Pro  | Full Support | CSV export      |
+| RomRaider          | Full Support | CSV from Logger |
+| Speeduino / rusEFI | Full Support | MLG binary      |
+| MegaSquirt         | Coming Soon  | -               |
+| AEM                | Coming Soon  | -               |
+| MoTeC              | Coming Soon  | -               |
 
 ## System Requirements
 
@@ -52,8 +53,8 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 ## Version Information
 
-- **Current Version:** 1.0.0
-- **License:** MIT
+- **Current Version:** 1.6.0
+- **License:** AGPL-3.0
 - **Author:** Cole Gentry
 
 ## Related Projects

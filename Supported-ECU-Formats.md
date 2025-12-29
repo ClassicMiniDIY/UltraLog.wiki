@@ -1,3 +1,5 @@
+# Supported ECU Formats
+
 UltraLog supports multiple ECU systems. This page details each format's capabilities and requirements.
 
 ## Quick Compatibility Reference
