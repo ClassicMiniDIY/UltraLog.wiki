@@ -9,11 +9,12 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | RomRaider | Full Support | `.csv` | Yes (from RomRaider Logger) |
 | Speeduino | Full Support | `.mlg` | No (native format) |
 | rusEFI | Full Support | `.mlg` | No (native format) |
+| AiM | Full Support | `.xrk`, `.drk` | No (native format) |
+| Link ECU | Full Support | `.llg` | No (native format) |
 | MegaSquirt | Coming Soon | - | - |
 | AEM | Coming Soon | - | - |
 | MaxxECU | Coming Soon | - | - |
 | MoTeC | Coming Soon | - | - |
-| Link ECU | Coming Soon | - | - |
 
 ---
 
@@ -345,6 +346,175 @@ You don't need to specify the format - just load the file.
 
 ---
 
+## AiM
+
+### Overview
+
+Full support for AiM motorsport data acquisition systems. AiM devices are widely used in professional racing and track day applications.
+
+### Supported File Format
+
+- **Type:** XRK/DRK binary format
+- **Extension:** `.xrk`, `.drk`
+- **Source:** Logged directly by AiM devices
+- **Identifier:** File begins with `<hCNF` tag
+
+### No Export Required
+
+AiM devices log directly to XRK/DRK format. Simply load the file directly into UltraLog.
+
+### Supported Devices
+
+UltraLog works with all AiM data loggers:
+
+- **MXP** - Professional dash logger
+- **MXG** - GPS lap timer with data acquisition
+- **MXL2** - Compact GPS lap timer
+- **EVO5** - Advanced dash display
+- **MyChron5** - Karting data acquisition
+- And other AiM motorsport data loggers
+
+### Binary Format Parsing
+
+UltraLog uses a pure Rust implementation to parse the XRK binary format:
+
+- Automatically extracts all logged channels
+- Parses metadata (vehicle, racer, track, championship, lap count)
+- Handles GPS data and lap timing information
+- Supports all AiM channel types
+
+### Supported Data
+
+Depends on your AiM device configuration and sensors. Common channels include:
+
+**GPS and Lap Data**
+- GPS Speed
+- GPS Position
+- Lap Times
+- Lap Number
+- Split Times
+
+**Engine Data**
+- RPM
+- Engine Temperature
+- Oil Temperature
+- Oil Pressure
+
+**Vehicle Dynamics**
+- Lateral G-Force
+- Longitudinal G-Force
+- Vertical G-Force
+- Speed
+
+**Sensors**
+- Analog inputs
+- Digital inputs
+- CAN bus data (if configured)
+- Lambda/AFR sensors
+
+### Metadata
+
+AiM files include rich metadata that UltraLog displays:
+
+- Vehicle name
+- Racer name
+- Track/venue name
+- Championship
+- Session date and time
+- Lap count
+
+---
+
+## Link ECU
+
+### Overview
+
+Full support for Link ECU log files from G4, G4+, and G4X ECUs. Link ECUs are popular in the performance and motorsport community.
+
+### Supported File Format
+
+- **Type:** Link log format (binary)
+- **Extension:** `.llg`
+- **Source:** Logged directly by Link ECU via PCLink software
+- **Identifier:** File begins with `lf3` magic bytes
+
+### No Export Required
+
+Link ECUs log directly to LLG format via PCLink. Simply load the `.llg` file into UltraLog.
+
+### How to Log with PCLink
+
+1. Connect to your Link ECU with PCLink software
+2. Go to **Logging** tab
+3. Select channels to log
+4. Click **Start Logging**
+5. Drive/run the engine
+6. Click **Stop Logging**
+7. Save the `.llg` file
+
+### Binary Format Details
+
+Link uses a proprietary binary format:
+
+- Header with ECU model and software version
+- Metadata section with log date/time
+- Channel blocks with name, unit, and time-series data
+- Data stored as f32 (value, time) pairs
+- UTF-16 LE string encoding for metadata
+
+### Supported Channels
+
+Depends on your Link ECU model and configuration. Common channels include:
+
+**Engine Parameters**
+- Engine RPM
+- Manifold Absolute Pressure (MAP)
+- Throttle Position
+- Engine Load
+
+**Fuel System**
+- Lambda (AFR)
+- Fuel Pressure
+- Injector Pulse Width
+- Fuel Trim
+
+**Ignition System**
+- Ignition Timing
+- Ignition Coil Dwell
+- Knock levels
+
+**Temperatures**
+- Coolant Temperature
+- Intake Air Temperature
+- Oil Temperature
+- Exhaust Gas Temperature (EGT)
+
+**Pressures**
+- Oil Pressure
+- Fuel Pressure
+- Barometric Pressure
+
+**Vehicle Sensors**
+- Vehicle Speed
+- Gear Position
+- Battery Voltage
+
+**Custom Channels**
+- Analog Voltage inputs
+- Digital inputs
+- CAN bus data (if configured)
+
+### Metadata
+
+Link log files include:
+
+- ECU model name
+- Log date and time
+- Software version
+- Data source information
+
+---
+
 ## Coming Soon
 
 The following ECU formats are planned for future releases:
@@ -367,11 +537,6 @@ The following ECU formats are planned for future releases:
 
 - MoTeC M1 series
 - MoTeC i2 exports
-
-### Link ECU
-
-- Link G4/G4+ series
-- PCLink exports
 
 ---
 
