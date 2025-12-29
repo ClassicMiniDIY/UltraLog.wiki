@@ -1,5 +1,3 @@
-# User Guide
-
 This comprehensive guide covers all features and functionality of UltraLog.
 
 ## Table of Contents
@@ -11,6 +9,7 @@ This comprehensive guide covers all features and functionality of UltraLog.
 - [Timeline and Playback](#timeline-and-playback)
 - [Unit Preferences](#unit-preferences)
 - [Field Normalization](#field-normalization)
+- [Computed Channels](#computed-channels)
 - [Exporting](#exporting)
 - [Scatter Plot Tool](#scatter-plot-tool)
 - [Accessibility Features](#accessibility-features)
@@ -278,6 +277,207 @@ Create your own mappings via **View → Normalization Editor**:
 5. Mappings apply immediately
 
 **Note:** Custom mappings are stored in memory and reset when the application closes.
+
+---
+
+## Computed Channels
+
+Computed channels allow you to create custom virtual channels from mathematical formulas. These are powerful tools for deriving new data from existing channels.
+
+### Opening the Manager
+
+Access via **Tools → Computed Channels** in the menu bar.
+
+### Creating a Formula
+
+1. Click **"+ New Channel"** in the Computed Channels window
+2. Fill in the form:
+   - **Name:** Display name for your channel (e.g., "Boost Delta")
+   - **Formula:** Mathematical expression (e.g., `RPM * 0.5`)
+   - **Unit:** Display unit (e.g., "kPa", "%", "deg")
+   - **Description:** Optional notes for reference
+3. Click **"Save"** to add to your library
+
+### Formula Syntax
+
+**Operators:**
+
+- Arithmetic: `+`, `-`, `*`, `/`, `^` (power)
+- Parentheses: `(`, `)` for grouping
+
+**Functions:**
+
+- Trigonometry: `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`
+- Hyperbolic: `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`
+- Math: `sqrt`, `abs`, `exp`, `ln`, `log`, `log2`, `log10`
+- Rounding: `floor`, `ceil`, `round`, `trunc`
+- Comparison: `max`, `min`
+
+**Constants:**
+
+- `pi` - Pi (3.14159...)
+- `e` - Euler's number (2.71828...)
+- `tau` - Tau (2π)
+- `phi` - Golden ratio (1.61803...)
+
+**Channel References:**
+
+Simple channel names can be referenced directly:
+
+```text
+RPM
+TPS
+MAP
+```
+
+Channel names with spaces must be quoted:
+
+```text
+"Manifold Pressure"
+"Coolant Temp"
+"Engine Speed"
+```
+
+**Time-Shifting:**
+
+Reference past or future values of a channel:
+
+Index-based (by sample count):
+
+```text
+RPM[-1]           Previous sample
+RPM[-2]           Two samples ago
+RPM[+1]           Next sample
+```
+
+Time-based (in seconds):
+
+```text
+Boost@-0.5s       Value 0.5 seconds ago
+AFR@-0.1s         Value 100ms ago
+TPS@+0.2s         Value 0.2 seconds in the future
+```
+
+### Example Formulas
+
+**Simple Arithmetic:**
+
+```text
+RPM * 0.5
+Half the RPM value
+
+TPS / 100
+Convert TPS from percent to decimal
+```
+
+**Channel Combination:**
+
+```text
+"Manifold Pressure" - "Barometric Pressure"
+Calculate gauge pressure
+
+max(AFR1, AFR2)
+Maximum of two AFR sensors
+
+(AFR1 + AFR2) / 2
+Average AFR from two sensors
+```
+
+**Rate of Change:**
+
+```text
+RPM - RPM[-1]
+RPM change per sample
+
+(Boost - Boost[-10]) / 0.1
+Boost rate of change (kPa/second, assuming 10Hz logging)
+```
+
+**Time-Shifted Calculations:**
+
+```text
+(Boost@-0.5s - Boost) / 0.5
+Boost rate over last 0.5 seconds
+
+RPM - "Engine Speed"[-5]
+RPM difference from 5 samples ago
+```
+
+**Complex Math:**
+
+```text
+sqrt(TPS * MAP / 100)
+Complex calculation combining channels
+
+abs("Coolant Temp" - 90)
+Temperature deviation from 90°C
+```
+
+### Using Computed Channels
+
+1. Create and save a formula in the library
+2. Click **"Apply to File"** next to the formula
+3. The computed channel appears in your channel list
+4. Select it like any other channel to visualize
+
+### Library Management
+
+**Persistence:**
+
+- Templates are saved automatically to disk
+- Persist across application restarts
+- Stored in JSON format:
+  - Linux: `~/.config/ultralog/computed_channels.json`
+  - macOS: `~/Library/Application Support/UltraLog/computed_channels.json`
+  - Windows: `%APPDATA%\UltraLog\computed_channels.json`
+
+**Editing:**
+
+- Click **"Edit"** on any template to modify
+- Changes are saved immediately
+
+**Deleting:**
+
+- Click **"Delete"** on any template to remove
+- Deletion is permanent but can be recreated
+
+**Reusability:**
+
+- One template can be applied to multiple log files
+- Formulas automatically adapt to available channels in each file
+- If a referenced channel doesn't exist, you'll see an error
+
+### Validation
+
+UltraLog validates formulas before saving:
+
+- Checks for syntax errors
+- Verifies all referenced channels exist
+- Tests evaluation with sample data
+- Shows helpful error messages
+
+If validation fails, the formula cannot be saved. Fix the error and try again.
+
+### Tips
+
+**Naming Conventions:**
+
+- Use descriptive names: "Boost Delta", not "BD"
+- Include units in descriptions if ambiguous
+- Organize with prefixes: "Calc_BoostRate"
+
+**Formula Best Practices:**
+
+- Test with simple formulas first
+- Use parentheses for clarity: `(A + B) / 2` instead of `A + B / 2`
+- Remember operator precedence: `*` and `/` before `+` and `-`
+- Quote all channel names with spaces
+
+**Performance:**
+
+- Computed channels are evaluated once when applied
+- Results are cached for fast visualization
+- Complex formulas may take a moment for large files
 
 ---
 
