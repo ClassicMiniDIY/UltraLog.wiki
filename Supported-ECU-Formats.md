@@ -555,6 +555,16 @@ If your ECU system isn't supported:
 
 ---
 
+## Trademark Notice
+
+UltraLog is an independent, open-source project created for **interoperability purposes**. All ECU system names and trademarks mentioned on this page are property of their respective owners.
+
+UltraLog is not affiliated with, endorsed by, or sponsored by any of these companies or projects. Product names are used solely for identification and interoperability purposes.
+
+For full legal information, see [[Legal]].
+
+---
+
 ## Next Steps
 
 - [[Getting-Started]] - Start using UltraLog

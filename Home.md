@@ -9,6 +9,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 | [[Installation]]    | [[Supported-ECU-Formats]] | [[Troubleshooting]] |
 | [[Getting-Started]] | [[Unit-Conversion]]       | [[FAQ]]             |
 | [[User-Guide]]      | [[Field-Normalization]]   | [[Development]]     |
+|                     | [[Legal]]                 | [[Contributing]]    |
 
 ## Key Features
 
@@ -53,9 +54,19 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 ## Version Information
 
-- **Current Version:** 1.6.0
+- **Current Version:** 1.7.1
 - **License:** AGPL-3.0
 - **Author:** Cole Gentry
+
+## Open Source Commitment
+
+UltraLog is committed to open-source values:
+
+- **AGPL-3.0 Licensed** - Free to use, modify, and distribute
+- **[Open Invention Network](https://openinventionnetwork.com) Member** - Part of the largest patent non-aggression community protecting Linux and open source
+- **Documented Format Specifications** - Published for community benefit and interoperability
+
+See [[Legal]] for full details on licensing, trademarks, and our OIN membership.
 
 ## Related Projects
 

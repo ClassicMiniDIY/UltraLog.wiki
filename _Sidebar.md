@@ -25,6 +25,10 @@
 - [[Development]]
 - [[Contributing]]
 
+### Legal
+
+- [[Legal]]
+
 ---
 
 **Links**
