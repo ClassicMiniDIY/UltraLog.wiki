@@ -15,22 +15,27 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 - **Multi-channel visualization** - Plot up to 10 data channels simultaneously
 - **High-performance** - LTTB downsampling handles millions of data points smoothly
-- **Multiple ECU support** - Haltech, ECUMaster EMU Pro, RomRaider, Speeduino/rusEFI
+- **Multiple ECU support** - Haltech, ECUMaster EMU Pro, RomRaider, Speeduino/rusEFI, AiM, Link ECU, Emerald
+- **Advanced analysis tools** - Histogram, scatter plot, signal filters, statistical analysis, AFR tools
+- **Computed channels** - Create virtual channels from mathematical formulas with time-shifting
 - **Cross-platform** - Windows, macOS, and Linux
 - **Unit conversion** - Metric/Imperial for temperature, pressure, speed, and more
-- **Accessibility** - Colorblind-friendly color palette
+- **Accessibility** - Colorblind-friendly color palette and adjustable font sizes
 
 ## Supported ECU Systems
 
-| ECU System         | Status       | File Format     |
-| ------------------ | ------------ | --------------- |
-| Haltech            | Full Support | CSV from NSP    |
-| ECUMaster EMU Pro  | Full Support | CSV export      |
-| RomRaider          | Full Support | CSV from Logger |
-| Speeduino / rusEFI | Full Support | MLG binary      |
-| MegaSquirt         | Coming Soon  | -               |
-| AEM                | Coming Soon  | -               |
-| MoTeC              | Coming Soon  | -               |
+| ECU System         | Status       | File Format             |
+| ------------------ | ------------ | ----------------------- |
+| Haltech            | Full Support | CSV from NSP            |
+| ECUMaster EMU Pro  | Full Support | CSV export              |
+| RomRaider          | Full Support | CSV from Logger         |
+| Speeduino / rusEFI | Full Support | MLG binary              |
+| AiM                | Full Support | XRK/DRK binary          |
+| Link ECU           | Full Support | LLG binary              |
+| Emerald            | Full Support | LG1/LG2 binary          |
+| MegaSquirt         | Coming Soon  | -                       |
+| AEM                | Coming Soon  | -                       |
+| MoTeC              | Coming Soon  | -                       |
 
 ## System Requirements
 
@@ -54,7 +59,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 ## Version Information
 
-- **Current Version:** 1.7.1
+- **Current Version:** 2.0.0
 - **License:** AGPL-3.0
 - **Author:** Cole Gentry
 

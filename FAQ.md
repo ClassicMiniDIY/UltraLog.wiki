@@ -33,14 +33,17 @@ No additional software is required. UltraLog is a standalone application. On Lin
 Currently supported:
 - **Haltech** - Full support (CSV from NSP)
 - **ECUMaster EMU Pro** - Full support (CSV export)
+- **RomRaider** - Full support (CSV export)
 - **Speeduino / rusEFI** - Full support (MLG binary)
+- **AiM** - Full support (XRK/DRK binary)
+- **Link ECU** - Full support (LLG binary)
+- **Emerald** - Full support (LG1/LG2 binary)
 
 Coming soon:
 - MegaSquirt
 - AEM
 - MaxxECU
 - MoTeC
-- Link ECU
 
 ### My ECU isn't supported. Can you add it?
 
@@ -60,10 +63,13 @@ Some ECU software uses proprietary binary formats that aren't publicly documente
 
 ### What file types can UltraLog open?
 
-- `.csv` - CSV log files
+- `.csv` - CSV log files (Haltech, ECUMaster, RomRaider)
 - `.log` - Standard log files
 - `.txt` - Text-based log files
 - `.mlg` - MegaLogViewer binary (Speeduino/rusEFI)
+- `.xrk`, `.drk` - AiM binary format
+- `.llg` - Link ECU binary format
+- `.lg1`, `.lg2` - Emerald ECU binary format (both files required)
 
 ### How do I know which format my file is?
 
@@ -123,7 +129,9 @@ These help you understand the range of data at a glance.
 
 ### How do I change units?
 
-Use the **Units** menu to change temperature, pressure, speed, and other measurements to your preferred units.
+1. Click the **Settings** icon (⚙️) in the activity bar
+2. Scroll to the **Units** section
+3. Select your preferred units for each category (Temperature, Pressure, Speed, etc.)
 
 ### Does changing units modify my data?
 
@@ -131,7 +139,7 @@ No. Unit conversion is display-only. Your original data is never modified. You c
 
 ### Why does my temperature show 363 instead of 90°C?
 
-Some ECUs (like Haltech) store temperature in Kelvin. Check your unit preference - if set to Kelvin, you'll see 363K. Change to Celsius to see 90°C.
+Some ECUs (like Haltech) store temperature in Kelvin. Check your unit preference in the Settings panel → Units → Temperature. If set to Kelvin, you'll see 363K. Change to Celsius to see 90°C.
 
 ---
 
@@ -148,7 +156,7 @@ Some ECUs (like Haltech) store temperature in Kelvin. Check your unit preference
 
 ### What is Cursor Tracking mode?
 
-When enabled, the chart automatically scrolls to keep the cursor centered as you scrub through data. This is useful for following data through long logs.
+When enabled (Settings → Display → Cursor Tracking), the chart automatically scrolls to keep the cursor centered as you scrub through data. This is useful for following data through long logs.
 
 ### Can I jump to a specific time?
 
@@ -170,6 +178,47 @@ Currently, UltraLog is focused on visualization. Data export to CSV/Excel is pla
 ### Why is my exported image low resolution?
 
 The export captures the current window view. Maximize the window before exporting for higher resolution.
+
+---
+
+## Tools and Analysis
+
+### What analysis tools are available?
+
+UltraLog v2.0 includes several built-in analysis tools accessible from the Tools panel:
+
+- **Scatter Plot** - XY correlation visualization between two channels
+- **Histogram** - 2D heatmap visualization with configurable grid sizes
+- **Analysis Tools** - Four categories:
+  - **Filters** - Moving average, Kalman filter, signal processing
+  - **Statistics** - Min/max, percentiles, standard deviation
+  - **AFR** - Air-Fuel Ratio analysis with target comparison
+  - **Derived** - Calculate new channels from existing data
+
+### How do I use the histogram tool?
+
+1. Click the **Tools** icon (🔧) in the activity bar
+2. Select **"Histogram"** from the tool selector
+3. Choose X-axis and Y-axis channels
+4. Optionally select a Z-axis channel for color coding
+5. Select grid size (10x10, 16x16, 20x20, or 25x25)
+6. Toggle between "Hit Count" and "Average Z-Value" modes
+
+The histogram shows a 2D heatmap with colors ranging from blue (low) to red (high).
+
+### How do I run an analysis?
+
+1. Click the **Tools** icon (🔧) in the activity bar
+2. Select **"Analysis"** from the tool selector
+3. Choose a category (Filters, Statistics, AFR, or Derived)
+4. Select a specific analysis tool
+5. Configure parameters as needed
+6. Click **"Run Analysis"**
+7. Optionally save results as a computed channel
+
+### Can I save analysis results?
+
+Yes! After running an analysis, you can click **"Save as Computed Channel"** to add the results to your channel list for visualization alongside your original data.
 
 ---
 
@@ -196,11 +245,11 @@ UltraLog uses OpenGL (via glow) for rendering, which provides hardware accelerat
 
 ### Is there a colorblind-friendly mode?
 
-Yes! Enable **View → Colorblind Mode** for Wong's optimized color palette, designed to be distinguishable for various types of color vision deficiency.
+Yes! Enable **Settings → Display → Colorblind Mode** for Wong's optimized color palette, designed to be distinguishable for various types of color vision deficiency.
 
 ### Can I change the font size?
 
-Font size is currently fixed. Custom font sizing is being considered for a future release.
+Yes! UltraLog v2.0 includes font scaling. Go to **Settings → Display → Font Size** and choose from S (Small), M (Medium), L (Large), or XL (Extra Large).
 
 ---
 
@@ -237,7 +286,15 @@ All analytics are anonymous with no persistent identifiers. See [[Privacy]] for 
 
 ### Where does UltraLog store settings?
 
-Currently, settings are stored in memory and reset when the application closes. Persistent settings storage is planned for a future release.
+Some settings persist across sessions:
+
+- **Font size** - Saved to application config
+- **Computed channel library** - Saved to:
+  - Linux: `~/.config/ultralog/computed_channels.json`
+  - macOS: `~/Library/Application Support/UltraLog/computed_channels.json`
+  - Windows: `%APPDATA%\UltraLog\computed_channels.json`
+
+Other settings (unit preferences, colorblind mode, etc.) are currently stored in memory and reset when the application closes. Full persistent settings storage is planned for a future release.
 
 ---
 

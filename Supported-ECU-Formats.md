@@ -13,6 +13,7 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | rusEFI | Full Support | `.mlg` | No (native format) |
 | AiM | Full Support | `.xrk`, `.drk` | No (native format) |
 | Link ECU | Full Support | `.llg` | No (native format) |
+| Emerald | Full Support | `.lg1`, `.lg2` | No (native format) |
 | MegaSquirt | Coming Soon | - | - |
 | AEM | Coming Soon | - | - |
 | MaxxECU | Coming Soon | - | - |
@@ -343,6 +344,9 @@ UltraLog automatically detects the ECU format based on file contents:
 2. **ECUMaster:** Identifies semicolon/tab-delimited CSV with `TIME` column
 3. **RomRaider:** Identifies comma-delimited CSV starting with `Time` column
 4. **Speeduino/rusEFI:** Identifies `MLVLG` binary header
+5. **AiM:** Identifies `<hCNF` tag in XRK/DRK files
+6. **Link ECU:** Identifies `lf3` magic bytes in LLG files
+7. **Emerald:** Identifies `.lg1`/`.lg2` file pair
 
 You don't need to specify the format - just load the file.
 
@@ -514,6 +518,101 @@ Link log files include:
 - Log date and time
 - Software version
 - Data source information
+
+---
+
+## Emerald ECU
+
+### Overview
+
+Full support for Emerald ECU log files from K6, M3D, and compatible ECU models. Emerald ECUs are popular in the British motorsport and classic car communities.
+
+### Supported File Format
+
+- **Type:** Binary format (dual-file system)
+- **Extensions:** `.lg1` (data) + `.lg2` (channel definitions)
+- **Source:** Logged directly by Emerald ECU via ECU Manager software
+- **Note:** Both files must be in the same directory
+
+### No Export Required
+
+Emerald ECUs log directly to LG1/LG2 format. Simply load either the `.lg1` or `.lg2` file into UltraLog - both files are automatically loaded together.
+
+### How to Log with Emerald ECU Manager
+
+1. Connect to your Emerald ECU with ECU Manager software
+2. Go to **Logging** section
+3. Select channels to log
+4. Click **Start Logging**
+5. Drive/run the engine
+6. Click **Stop Logging**
+7. Save the log files (both `.lg1` and `.lg2` will be created)
+
+### Binary Format Details
+
+Emerald uses a dual-file binary format:
+
+- **`.lg1` file** - Contains the actual time-series data values
+- **`.lg2` file** - Contains channel definitions, names, and metadata
+- Data stored as binary values with timestamps
+- Both files must be present in the same directory for UltraLog to load the log
+
+### Supported Channels
+
+Depends on your Emerald ECU model and configuration. Common channels include:
+
+**Engine Parameters**
+
+- Engine RPM
+- Throttle Position (TPS)
+- Manifold Absolute Pressure (MAP)
+- Engine Load
+
+**Fuel System**
+
+- Lambda (AFR)
+- Fuel Pressure
+- Fuel Temperature
+- Injector Pulse Width
+
+**Boost Control**
+
+- Boost Target
+- Boost Duty Cycle
+- Actual Boost Pressure
+
+**Ignition System**
+
+- Ignition Advance
+- Dwell Time
+
+**Temperatures**
+
+- Coolant Temperature
+- Air Intake Temperature
+- Oil Temperature
+- Exhaust Temperature (if fitted)
+
+**Pressures**
+
+- Oil Pressure
+- Fuel Pressure
+
+**Electrical**
+
+- Battery Voltage
+
+**Custom Channels**
+
+- Analog inputs
+- Digital inputs
+- Calculated channels (if configured in ECU)
+
+### Important Notes
+
+- **Both files required:** You must keep the `.lg1` and `.lg2` files together in the same directory
+- **Load either file:** UltraLog can be pointed at either file - it will automatically find and load the companion file
+- **File naming:** The files must have matching base names (e.g., `mylog.lg1` and `mylog.lg2`)
 
 ---
 

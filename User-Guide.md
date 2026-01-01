@@ -1,6 +1,6 @@
 # User Guide
 
-This comprehensive guide covers all features and functionality of UltraLog.
+This comprehensive guide covers all features and functionality of UltraLog v2.0.
 
 ## Table of Contents
 
@@ -9,11 +9,10 @@ This comprehensive guide covers all features and functionality of UltraLog.
 - [Channel Selection](#channel-selection)
 - [Chart Interaction](#chart-interaction)
 - [Timeline and Playback](#timeline-and-playback)
-- [Unit Preferences](#unit-preferences)
-- [Field Normalization](#field-normalization)
+- [Tools Panel](#tools-panel)
+- [Settings Panel](#settings-panel)
 - [Computed Channels](#computed-channels)
 - [Exporting](#exporting)
-- [Scatter Plot Tool](#scatter-plot-tool)
 - [Accessibility Features](#accessibility-features)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 
@@ -23,37 +22,63 @@ This comprehensive guide covers all features and functionality of UltraLog.
 
 ### Main Window Layout
 
-UltraLog's interface consists of these main areas:
+UltraLog v2.0 features a redesigned VS Code-style interface with an activity bar on the far left side:
 
-| Area | Location | Purpose |
-|------|----------|---------|
-| Menu Bar | Top | File operations, settings, help |
-| Tab Bar | Below menu | Switch between open files |
-| Left Sidebar | Left | File list and view options |
-| Chart Area | Center | Data visualization |
-| Right Sidebar | Right | Channel selection |
-| Timeline | Bottom | Playback controls and navigation |
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  [Tab 1] [Tab 2] [Tab 3]                            [Tab Bar]   │
+├─┬────────┬──────────────────────────────────┬───────────────────┤
+│A│        │                                  │                   │
+│C│ PANEL  │                                  │                   │
+│T│        │                                  │                   │
+│I│ FILES  │          CHART AREA              │                   │
+│V│   OR   │                                  │                   │
+│I│CHANNELS│                                  │                   │
+│T│   OR   │                                  │                   │
+│Y│ TOOLS  │                                  │                   │
+│ │   OR   │                                  │                   │
+│B│SETTINGS│                                  │                   │
+│A│        │                                  │                   │
+│R│        │                                  │                   │
+├─┴────────┴──────────────────────────────────┴───────────────────┤
+│  [▶] [⏸] [⏹]  [1.0x ▼]  ═══════○═══════════  00:15.234 / 02:30  │
+└─────────────────────────────────────────────────────────────────┘
+                          [Timeline Controls]
+```
 
-### Menu Bar
+### Activity Bar (Left Edge)
 
-**File Menu**
-- Open - Load a log file
-- Export → PNG - Save chart as image
-- Export → PDF - Save chart as PDF document
+The activity bar contains four icons that switch between different panels:
 
-**Units Menu**
-- Temperature, Pressure, Speed, Distance, Fuel Economy, Volume, Flow Rate, Acceleration
-- Each opens a submenu with available unit options
+| Icon | Panel | Purpose |
+|------|-------|---------|
+| 📁 Folder | **Files** | File list, drop zone, loaded files management |
+| 📋 List | **Channels** | Channel selection, search, selected channel cards |
+| 🔧 Wrench | **Tools** | Scatter plot, histogram, and analysis tools |
+| ⚙️ Gear | **Settings** | All application settings |
 
-**View Menu**
-- Colorblind Mode - Toggle accessible color palette
-- Cursor Tracking - Keep cursor centered during playback
-- Field Normalization - Enable/disable standard channel names
-- Normalization Editor - Create custom field mappings
+Click an icon to open that panel. Click it again to close the panel.
 
-**Help Menu**
-- About - Version information
-- Documentation - Opens this wiki
+### Tab Bar (Top)
+
+- Switch between multiple open log files
+- Each tab shows the filename
+- Close tabs with the × button
+- Each tab maintains its own channel selections and view state
+
+### Chart Area (Center)
+
+- Main data visualization area
+- Displays selected channels as time-series graphs
+- Shows cursor with current time position
+- Legend with channel info and values
+
+### Timeline Controls (Bottom)
+
+- Playback buttons (Play, Pause, Stop)
+- Speed selector
+- Timeline scrubber
+- Time display and manual input
 
 ---
 
@@ -61,62 +86,86 @@ UltraLog's interface consists of these main areas:
 
 ### Supported File Types
 
-| Extension | Format |
-|-----------|--------|
-| `.csv` | CSV log files (Haltech, ECUMaster) |
-| `.log` | Standard log files |
-| `.txt` | Text-based log files |
-| `.mlg` | MegaLogViewer binary (Speeduino/rusEFI) |
+| Extension | Format | ECU System |
+|-----------|--------|------------|
+| `.csv` | CSV text files | Haltech, ECUMaster, RomRaider |
+| `.log` | Standard log files | Various |
+| `.txt` | Text-based log files | Various |
+| `.mlg` | MegaLogViewer binary | Speeduino/rusEFI |
+| `.xrk`, `.drk` | AiM binary format | AiM data loggers |
+| `.llg` | Link log format | Link ECU |
+| `.lg1`, `.lg2` | Emerald binary format | Emerald ECU (both files required) |
 
 ### Loading Methods
 
-**Method 1: File Dialog**
-1. Click **"Select a file"** in the left sidebar, or
-2. Use **File → Open** from the menu, or
-3. Press `Ctrl/Cmd + O`
+**Method 1: Activity Bar**
+
+1. Click the **Files** icon (📁) in the activity bar
+2. Click the **"Select a file"** button
+3. Navigate to your log file
+4. Click **Open**
 
 **Method 2: Drag and Drop**
-- Drag one or more files from your file manager onto the UltraLog window
+
+1. Drag one or more files from your file manager
+2. Drop them anywhere on the UltraLog window
+3. Files load automatically
 
 ### Multi-File Support
 
 - Each file opens in its own tab
 - Click tabs to switch between files
-- Close tabs with the × button on each tab
+- Close tabs with the × button
 - Duplicate files are automatically detected and rejected
 
 ### File Information
 
-After loading, the left sidebar shows:
+After loading, the Files panel shows:
+
 - **File name**
-- **ECU type** (Haltech, ECUMaster, Speeduino)
+- **ECU type** (Haltech, ECUMaster, Speeduino, AiM, Link, Emerald, etc.)
 - **Channel count**
+- **Duration**
 - **Delete button** to remove the file
 
 ---
 
 ## Channel Selection
 
-### The Channels Panel
+### Accessing the Channels Panel
 
-Located in the right sidebar, this panel shows all available data channels from the loaded file.
+Click the **Channels** icon (📋) in the activity bar to open the Channels panel.
+
+### Panel Layout
+
+The Channels panel contains:
+
+1. **Search box** - Filter channels by name
+2. **Available channels list** - All channels from the loaded file
+3. **Selected channel cards** - Currently displayed channels with color indicators
 
 ### Selecting Channels
 
-1. **Search** - Type in the search box to filter channels
-2. **Toggle** - Click a channel name to add/remove from chart
-3. **Limit** - Maximum of 10 channels can be displayed
+1. Use the search box to filter channels (e.g., type "rpm" or "afr")
+2. Click a channel name to add it to the chart
+3. The channel appears as a card in the "Selected Channels" section
+4. Click the channel card or name again to remove it
 
-### Visual Indicators
+**Limit:** Maximum of 10 channels can be displayed simultaneously.
 
-| State | Appearance |
-|-------|------------|
-| Unselected | Gray text |
-| Selected | Blue background with color indicator |
+### Channel Cards
+
+Each selected channel shows:
+
+- **Color indicator** - Matches the line on the chart
+- **Channel name** - May be normalized if Field Normalization is enabled
+- **Current value** - Value at cursor position with units
+- **Remove button** (×) - Deselect the channel
 
 ### Channel Colors
 
-Selected channels are assigned colors from a palette:
+Channels are assigned colors from a palette:
+
 - **Standard:** Blue, Orange, Green, Red, Purple, Brown, Pink, Gray, Yellow, Cyan
 - **Colorblind Mode:** Black, Orange, Sky Blue, Bluish Green, Yellow, Blue, Vermillion, Reddish Purple
 
@@ -127,15 +176,17 @@ Selected channels are assigned colors from a palette:
 ### The Chart Display
 
 The main chart shows:
+
 - **Y-axis:** Normalized values (0-1 scale)
 - **X-axis:** Time in seconds
 - **Lines:** One colored line per selected channel
 - **Cursor:** Vertical line showing current position
-- **Legend:** Channel info with current values
+- **Legend:** Channel info with min/max/current values
 
 ### Normalized Display
 
 All channels are displayed normalized to a 0-1 range:
+
 - **Why?** Allows comparing channels with vastly different scales
 - **Example:** RPM (0-8000) and Lambda (0.7-1.3) can be compared visually
 - **Original values** are shown in the legend with proper units
@@ -182,9 +233,12 @@ Located at the bottom of the window:
 | ⏸ Pause | Pause at current position |
 | ⏹ Stop | Stop and reset to beginning |
 
+**Keyboard shortcut:** Press `Space` to Play/Pause
+
 ### Playback Speed
 
 Available speeds:
+
 - 0.25x (quarter speed)
 - 0.5x (half speed)
 - 1.0x (real-time)
@@ -207,98 +261,274 @@ Click on the time display to type a specific time in seconds.
 
 ### Cursor Tracking Mode
 
-When enabled (View → Cursor Tracking):
+When enabled (Settings → Display → Cursor Tracking):
+
 - The chart automatically scrolls to keep the cursor centered
 - Useful when scrubbing through long logs
-- The view window is approximately 30 seconds
+- The view window adjusts dynamically
 
 ---
 
-## Unit Preferences
+## Tools Panel
 
-Access via the **Units** menu. All conversions are applied at display time only - original data is never modified.
+### Accessing Tools
 
-### Available Units
+Click the **Tools** icon (🔧) in the activity bar to open the Tools panel.
+
+### Available Tools
+
+The Tools panel provides access to three major analysis tools:
+
+1. **Scatter Plot**
+2. **Histogram**
+3. **Analysis**
+
+Use the selector at the top of the Tools panel to switch between tools.
+
+---
+
+### Scatter Plot Tool
+
+The scatter plot visualizes the relationship between two channels.
+
+**How to use:**
+
+1. Open Tools panel → Select "Scatter Plot"
+2. Select **X-axis channel** from the dropdown
+3. Select **Y-axis channel** from the dropdown
+4. Data points are plotted showing the correlation
+
+**Features:**
+
+- Real-time updates as you scrub through data
+- Zoom and pan controls
+- Cursor tracking shows current position
+- Points colored to match timeline
+
+**Use cases:**
+
+- **AFR vs MAP** - See how AFR changes with manifold pressure
+- **Ignition vs RPM** - Visualize timing curve
+- **TPS vs Load** - Check throttle-to-load relationship
+- **Coolant Temp vs AFR** - Check cold-start enrichment
+
+**Interpreting Results:**
+
+- **Linear pattern** - Direct correlation between channels
+- **Scattered points** - No strong relationship
+- **Clusters** - Distinct operating conditions
+- **Outliers** - Potential tuning issues or sensor problems
+
+---
+
+### Histogram Tool
+
+The histogram creates 2D heatmap visualizations for analyzing channel distributions.
+
+**How to use:**
+
+1. Open Tools panel → Select "Histogram"
+2. Select **X-axis channel** from the dropdown
+3. Select **Y-axis channel** from the dropdown
+4. Optionally select **Z-axis channel** for color coding
+5. Choose **grid size**: 10x10, 16x16, 20x20, or 25x25
+6. Toggle between **"Hit Count"** and **"Average Z-Value"** modes
+
+**Modes:**
+
+- **Hit Count** - Shows how many data samples fall into each grid cell (heat intensity)
+- **Average Z-Value** - Colors cells by the average value of the Z-axis channel
+
+**Features:**
+
+- Heat gradient from **blue (low)** to **red (high)**
+- **Cell statistics** on hover/click
+- **Cursor position tracking** during playback
+- Analyze data distributions and correlations
+
+**Use cases:**
+
+- **RPM vs TPS heatmap** - Visualize where you spend time driving
+- **Boost vs RPM colored by AFR** - See AFR distribution across the boost/RPM map
+- **MAP vs Timing** - Identify timing patterns across load ranges
+
+---
+
+### Analysis Tools
+
+The Analysis panel provides built-in signal processing and statistical analysis.
+
+**How to use:**
+
+1. Open Tools panel → Select "Analysis"
+2. Choose a **category**: Filters, Statistics, AFR, or Derived
+3. Select an **analysis tool** from that category
+4. Configure **parameters** (varies by tool)
+5. Click **"Run Analysis"**
+6. Optionally **save results as computed channels**
+
+**Categories:**
+
+#### Filters
+
+Signal processing tools to smooth or process data:
+
+- **Moving Average** - Smooth noisy signals
+- **Kalman Filter** - Advanced signal filtering
+- **Low-pass Filter** - Remove high-frequency noise
+- **High-pass Filter** - Remove low-frequency trends
+
+#### Statistics
+
+Calculate statistical measures:
+
+- **Min/Max** - Find minimum and maximum values
+- **Percentiles** - Calculate 25th, 50th, 75th, 95th, 99th percentiles
+- **Standard Deviation** - Measure data variability
+- **Variance** - Statistical variance
+- **Mean/Average** - Average value over range
+
+#### AFR (Air-Fuel Ratio)
+
+Specialized AFR analysis tools:
+
+- **AFR Target Comparison** - Compare actual AFR to target AFR
+- **AFR Deviation** - Calculate deviation from stoichiometric
+- **Lambda Analysis** - Lambda-specific calculations
+
+#### Derived
+
+Calculate new channels from existing data:
+
+- **Rate of Change** - Calculate derivatives
+- **Integration** - Integrate values over time
+- **Acceleration** - Calculate acceleration from speed
+- **Power Calculation** - Estimate power from torque and RPM
+
+**Saving Results:**
+
+After running an analysis, you can:
+
+- **Preview results** in the analysis panel
+- **Save as computed channel** to add to your channel list
+- **Export data** (coming soon)
+
+---
+
+## Settings Panel
+
+### Accessing Settings
+
+Click the **Settings** icon (⚙️) in the activity bar to open the Settings panel.
+
+### Settings Categories
+
+The Settings panel consolidates all application settings in one place:
+
+1. **Units** - Unit preferences for measurements
+2. **Display** - Visual settings and accessibility
+3. **Computed Channels** - Manage computed channel library
+
+---
+
+### Units Settings
+
+Configure display units for 8 measurement categories. Changes apply immediately to all displayed values.
 
 | Category | Options | Default |
 |----------|---------|---------|
-| Temperature | Kelvin, Celsius, Fahrenheit | Celsius |
-| Pressure | kPa, PSI, Bar | kPa |
-| Speed | km/h, mph | km/h |
-| Distance | km, miles | km |
-| Fuel Economy | L/100km, MPG | L/100km |
-| Volume | Liters, Gallons | Liters |
-| Flow Rate | L/min, GPM | L/min |
-| Acceleration | m/s², g | m/s² |
+| **Temperature** | Kelvin, Celsius, Fahrenheit | Celsius |
+| **Pressure** | kPa, PSI, Bar | kPa |
+| **Speed** | km/h, mph | km/h |
+| **Distance** | km, miles | km |
+| **Fuel Economy** | L/100km, MPG | L/100km |
+| **Volume** | Liters, Gallons | Liters |
+| **Flow Rate** | L/min, GPM | L/min |
+| **Acceleration** | m/s², g | m/s² |
 
-### How Units Are Applied
-
-1. UltraLog reads raw data from the log file
-2. ECU-specific parsing converts to base units
-3. Your unit preference converts for display
-4. Legend shows values with appropriate unit symbols
+**Note:** Unit conversion is display-only. Your original data is never modified.
 
 ---
 
-## Field Normalization
+### Display Settings
 
-Field normalization maps ECU-specific channel names to standardized names.
+Visual settings and accessibility options.
 
-### Purpose
+#### Colorblind Mode
 
-Different ECU systems use different names for the same data:
-- Haltech: "Engine Speed"
-- ECUMaster: "engine/rpm"
-- Speeduino: "RPM"
+Toggle: **On/Off**
 
-Field normalization shows them all as "Engine RPM" for consistency.
+- Uses Wong's optimized 8-color palette
+- Designed for deuteranopia, protanopia, and tritanopia
+- Colors: Black, Orange, Sky Blue, Bluish Green, Yellow, Blue, Vermillion, Reddish Purple
 
-### Enable/Disable
+#### Font Size
 
-**View → Field Normalization** toggles this feature.
+Options: **S (Small), M (Medium), L (Large), XL (Extra Large)**
 
-### Built-in Mappings
+- Scales all UI text for improved readability
+- Default: M (Medium)
+- Settings persist across sessions
+- Useful for high-DPI displays or accessibility needs
 
-UltraLog includes 100+ built-in mappings. Examples:
+#### Cursor Tracking
 
-| ECU Names | Normalized Name |
-|-----------|-----------------|
-| Act_AFR, AFR1, Aft, Lambda | AFR |
-| MAP, Boost_Press, engine/map | Manifold Pressure |
-| RPM, Engine_Speed, engine/rpm | Engine RPM |
-| TPS, Throttle_Pos, Throttle | Throttle Position |
+Toggle: **On/Off**
 
-### Custom Mappings
+- When enabled, chart automatically scrolls to keep cursor centered
+- Useful for scrubbing through long logs
+- Default: Off
 
-Create your own mappings via **View → Normalization Editor**:
+#### Field Normalization
 
-1. Open the Normalization Editor
-2. Enter the **source name** (ECU-specific)
-3. Enter the **target name** (standardized)
-4. Click Add
+Toggle: **On/Off**
+
+- Maps ECU-specific channel names to standardized names
+- Example: "Act_AFR", "AFR1", "Aft" all become "AFR"
+- Helps compare data across different ECU systems
+- Default: Off
+
+#### Normalization Editor
+
+Button: **Open Normalization Editor**
+
+Create custom field name mappings:
+
+1. Click "Open Normalization Editor"
+2. Enter **source name** (ECU-specific)
+3. Enter **target name** (standardized)
+4. Click **Add**
 5. Mappings apply immediately
 
-**Note:** Custom mappings are stored in memory and reset when the application closes.
+**Note:** Custom mappings are stored in memory and reset when the application closes. Persistent custom mappings are planned for a future release.
+
+---
+
+### Computed Channels Settings
+
+Button: **Open Computed Channels Manager**
+
+Manage your library of computed channel templates. See [Computed Channels](#computed-channels) section below for full details.
 
 ---
 
 ## Computed Channels
 
-Computed channels allow you to create custom virtual channels from mathematical formulas. These are powerful tools for deriving new data from existing channels.
+Computed channels (also called virtual or math channels) allow you to create custom data channels from mathematical formulas.
 
 ### Opening the Manager
 
-Access via **Tools → Computed Channels** in the menu bar.
+**Settings panel → Computed Channels → "Open Computed Channels Manager"**
 
 ### Creating a Formula
 
 1. Click **"+ New Channel"** in the Computed Channels window
 2. Fill in the form:
-   - **Name:** Display name for your channel (e.g., "Boost Delta")
-   - **Formula:** Mathematical expression (e.g., `RPM * 0.5`)
+   - **Name:** Display name (e.g., "Boost Delta")
+   - **Formula:** Mathematical expression (e.g., `MAP - "Barometric Pressure"`)
    - **Unit:** Display unit (e.g., "kPa", "%", "deg")
-   - **Description:** Optional notes for reference
-3. Click **"Save"** to add to your library
+   - **Description:** Optional notes
+3. Click **"Save"**
 
 ### Formula Syntax
 
@@ -324,7 +554,7 @@ Access via **Tools → Computed Channels** in the menu bar.
 
 **Channel References:**
 
-Simple channel names can be referenced directly:
+Simple names:
 
 ```text
 RPM
@@ -332,7 +562,7 @@ TPS
 MAP
 ```
 
-Channel names with spaces must be quoted:
+Names with spaces (use quotes):
 
 ```text
 "Manifold Pressure"
@@ -342,7 +572,7 @@ Channel names with spaces must be quoted:
 
 **Time-Shifting:**
 
-Reference past or future values of a channel:
+Reference past or future values:
 
 Index-based (by sample count):
 
@@ -392,7 +622,7 @@ RPM - RPM[-1]
 RPM change per sample
 
 (Boost - Boost[-10]) / 0.1
-Boost rate of change (kPa/second, assuming 10Hz logging)
+Boost rate of change (assuming 10Hz logging)
 ```
 
 **Time-Shifted Calculations:**
@@ -409,7 +639,7 @@ RPM difference from 5 samples ago
 
 ```text
 sqrt(TPS * MAP / 100)
-Complex calculation combining channels
+Complex calculation
 
 abs("Coolant Temp" - 90)
 Temperature deviation from 90°C
@@ -419,7 +649,7 @@ Temperature deviation from 90°C
 
 1. Create and save a formula in the library
 2. Click **"Apply to File"** next to the formula
-3. The computed channel appears in your channel list
+3. The computed channel appears in your channel list (Channels panel)
 4. Select it like any other channel to visualize
 
 ### Library Management
@@ -458,29 +688,6 @@ UltraLog validates formulas before saving:
 - Tests evaluation with sample data
 - Shows helpful error messages
 
-If validation fails, the formula cannot be saved. Fix the error and try again.
-
-### Tips
-
-**Naming Conventions:**
-
-- Use descriptive names: "Boost Delta", not "BD"
-- Include units in descriptions if ambiguous
-- Organize with prefixes: "Calc_BoostRate"
-
-**Formula Best Practices:**
-
-- Test with simple formulas first
-- Use parentheses for clarity: `(A + B) / 2` instead of `A + B / 2`
-- Remember operator precedence: `*` and `/` before `+` and `-`
-- Quote all channel names with spaces
-
-**Performance:**
-
-- Computed channels are evaluated once when applied
-- Results are cached for fast visualization
-- Complex formulas may take a moment for large files
-
 ---
 
 ## Exporting
@@ -489,12 +696,13 @@ If validation fails, the formula cannot be saved. Fix the error and try again.
 
 Save the current chart view as a PNG image:
 
-1. **File → Export → PNG** (or `Ctrl/Cmd + E`)
+1. **File menu → Export → PNG** (or `Ctrl/Cmd + E`)
 2. Choose save location
 3. Enter filename
 4. Click Save
 
 The exported image includes:
+
 - Current chart view (with zoom/pan state)
 - Legend with channel information
 - Time axis labels
@@ -503,41 +711,10 @@ The exported image includes:
 
 Generate a PDF document of your chart:
 
-1. **File → Export → PDF**
+1. **File menu → Export → PDF**
 2. Choose save location
 3. Enter filename
 4. Click Save
-
----
-
-## Scatter Plot Tool
-
-The scatter plot tool visualizes the relationship between two channels.
-
-### Accessing the Tool
-
-1. Click the tool switcher in the interface
-2. Select **"Scatter Plot"**
-
-### Using Scatter Plot
-
-1. Select the **X-axis channel** from the dropdown
-2. Select the **Y-axis channel** from the dropdown
-3. Data points are plotted showing the correlation
-
-### Use Cases
-
-- **AFR vs MAP** - See how AFR changes with manifold pressure
-- **Ignition vs RPM** - Visualize timing curve
-- **TPS vs Load** - Check throttle-to-load relationship
-- **Coolant Temp vs AFR** - Check cold-start enrichment
-
-### Interpreting Results
-
-- **Linear pattern** - Direct correlation between channels
-- **Scattered points** - No strong relationship
-- **Clusters** - Distinct operating conditions
-- **Outliers** - Potential tuning issues or sensor problems
 
 ---
 
@@ -545,14 +722,16 @@ The scatter plot tool visualizes the relationship between two channels.
 
 ### Colorblind Mode
 
-Enable via **View → Colorblind Mode**
+**Location:** Settings panel → Display → Colorblind Mode
 
 Uses Wong's optimized palette designed for:
+
 - Deuteranopia (red-green colorblindness)
 - Protanopia (red colorblindness)
 - Tritanopia (blue-yellow colorblindness)
 
 **Colorblind Palette Colors:**
+
 1. Black
 2. Orange
 3. Sky Blue
@@ -562,9 +741,23 @@ Uses Wong's optimized palette designed for:
 7. Vermillion
 8. Reddish Purple
 
+### Font Scaling
+
+**Location:** Settings panel → Display → Font Size
+
+Four sizes available:
+
+- **S (Small)** - Compact UI for small screens
+- **M (Medium)** - Default size, good for most displays
+- **L (Large)** - Larger text for readability
+- **XL (Extra Large)** - Maximum size for accessibility or high-DPI displays
+
+Font size setting persists across sessions.
+
 ### Custom Font
 
 UltraLog uses the **Outfit** typeface for:
+
 - Clear readability
 - Consistent appearance across platforms
 - Good distinction between similar characters
@@ -572,6 +765,7 @@ UltraLog uses the **Outfit** typeface for:
 ### Toast Notifications
 
 Non-intrusive notifications appear for:
+
 - File load success/failure
 - Export completion
 - Errors and warnings
@@ -611,7 +805,8 @@ Non-intrusive notifications appear for:
 2. **Identify areas of interest** - Note any anomalies or events
 3. **Zoom in** - Use scroll to zoom on specific areas
 4. **Compare channels** - Add related channels to identify correlations
-5. **Document** - Export charts for records or sharing
+5. **Use tools** - Scatter plot and histogram for deeper analysis
+6. **Document** - Export charts for records or sharing
 
 ### Channel Selection
 
@@ -627,3 +822,4 @@ Non-intrusive notifications appear for:
 - [[Supported-ECU-Formats]] - Detailed ECU format information
 - [[Unit-Conversion]] - Complete unit reference
 - [[Troubleshooting]] - Common issues and solutions
+- [[FAQ]] - Frequently asked questions
