@@ -427,7 +427,8 @@ The Settings panel consolidates all application settings in one place:
 
 1. **Units** - Unit preferences for measurements
 2. **Display** - Visual settings and accessibility
-3. **Computed Channels** - Manage computed channel library
+3. **Language** - Interface language selection
+4. **Computed Channels** - Manage computed channel library
 
 ---
 
@@ -501,6 +502,45 @@ Create custom field name mappings:
 5. Mappings apply immediately
 
 **Note:** Custom mappings are stored in memory and reset when the application closes. Persistent custom mappings are planned for a future release.
+
+---
+
+### Language Settings
+
+Configure the interface language for UltraLog.
+
+#### Language Selection
+
+Dropdown: **Select Language**
+
+UltraLog supports 15 languages:
+
+| Language | Native Name |
+|----------|------------|
+| **English** | English |
+| **Spanish** | Español |
+| **German** | Deutsch |
+| **French** | Français |
+| **Italian** | Italiano |
+| **Portuguese (Brazil)** | Português (Brasil) |
+| **Portuguese (Portugal)** | Português (Portugal) |
+| **Chinese (Simplified)** | 简体中文 |
+| **Japanese** | 日本語 |
+| **Hindi** | हिन्दी |
+| **Arabic** | العربية |
+| **Bengali** | বাংলা |
+| **Russian** | Русский |
+| **Urdu** | اردو |
+| **Indonesian** | Bahasa Indonesia |
+
+**Features:**
+
+- UI text and menus update immediately when language is changed
+- Language preference persists across application restarts
+- All core UI elements are translated
+- Default: English
+
+**Note:** Channel names and data from log files remain in their original language - only the UltraLog interface is translated.
 
 ---
 

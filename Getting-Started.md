@@ -157,6 +157,15 @@ For better color distinction:
 1. Click the **Settings** icon (⚙️) in the activity bar
 2. In the **Display** section, toggle **Colorblind Mode** ON
 
+### Change Language
+
+Select your preferred language:
+
+1. Click the **Settings** icon (⚙️) in the activity bar
+2. In the **Language** section, select your language from the dropdown
+3. Available languages: English, Spanish, German, French, Italian, Portuguese (Brazil & Portugal), Chinese, Japanese, Hindi, Arabic, Bengali, Russian, Urdu, and Indonesian
+4. The interface updates immediately
+
 ---
 
 ## Advanced Features
