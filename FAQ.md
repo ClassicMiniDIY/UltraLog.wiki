@@ -38,9 +38,9 @@ Currently supported:
 - **AiM** - Full support (XRK/DRK binary)
 - **Link ECU** - Full support (LLG binary)
 - **Emerald** - Full support (LG1/LG2 binary)
+- **MegaSquirt / Honda Tuning Studio** - Full support (CSV from TunerStudio)
 
 Coming soon:
-- MegaSquirt
 - AEM
 - MaxxECU
 - MoTeC

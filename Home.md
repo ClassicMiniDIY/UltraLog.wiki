@@ -33,7 +33,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 | AiM                | Full Support | XRK/DRK binary          |
 | Link ECU           | Full Support | LLG binary              |
 | Emerald            | Full Support | LG1/LG2 binary          |
-| MegaSquirt         | Coming Soon  | -                       |
+| MegaSquirt         | Full Support | CSV from TunerStudio    |
 | AEM                | Coming Soon  | -                       |
 | MoTeC              | Coming Soon  | -                       |
 

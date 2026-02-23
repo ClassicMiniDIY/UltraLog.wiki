@@ -616,14 +616,34 @@ Depends on your Emerald ECU model and configuration. Common channels include:
 
 ---
 
+## MegaSquirt / Honda Tuning Studio - Full Support
+
+- **File type:** CSV datalogs exported from TunerStudio
+- **Supported devices:** MegaSquirt MS1, MS2, MS3, MS3-Pro, MSPNP, MSPNP2, Honda Tuning Studio
+- **Features:** Automatic channel and unit extraction from column headers, boolean value parsing (MIL lamp ON/OFF), anomalous first-row timestamp handling, UTF-8 BOM support
+
+### Supported Data
+
+- RPM, MAP, TPS, VSS, Gear
+- Injector Duration & Duty Cycle
+- Ignition Table & Final Timing
+- Coolant Temperature (ECT), Intake Air Temperature (IAT)
+- Air-Fuel Ratio, Battery Voltage
+- Boost Pressure, Barometric Pressure
+- Analog inputs (D14, MAP Voltage, ELD Voltage, TPS Voltage)
+- MIL (Malfunction Indicator Lamp) status
+
+### Important Notes
+
+- **TunerStudio format:** The log file must be exported from TunerStudio (starts with "Tune Datalog export")
+- **Channel variability:** Available channels depend on your TunerStudio dashboard configuration
+- **Compatible software:** TunerStudio MS, TunerStudio Lite, Honda Tuning Studio, MegaLogViewer
+
+---
+
 ## Coming Soon
 
 The following ECU formats are planned for future releases:
-
-### MegaSquirt
-
-- MS1, MS2, MS3 support
-- MSQ and MLG formats
 
 ### AEM
 

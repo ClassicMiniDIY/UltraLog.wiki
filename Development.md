@@ -493,7 +493,7 @@ Types:
 
 ### Planned Features
 
-- [ ] MegaSquirt format support
+- [x] MegaSquirt format support
 - [ ] AEM format support
 - [ ] MaxxECU format support
 - [ ] MoTeC format support
