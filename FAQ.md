@@ -39,6 +39,7 @@ Currently supported:
 - **Link ECU** - Full support (LLG binary)
 - **Emerald** - Full support (LG1/LG2 binary)
 - **MegaSquirt / Honda Tuning Studio** - Full support (CSV from TunerStudio)
+- **Woolich Racing Tuned** - Full support (CSV from WRT software — motorcycle ECUs)
 
 Coming soon:
 - AEM
@@ -63,7 +64,7 @@ Some ECU software uses proprietary binary formats that aren't publicly documente
 
 ### What file types can UltraLog open?
 
-- `.csv` - CSV log files (Haltech, ECUMaster, RomRaider)
+- `.csv` - CSV log files (Haltech, ECUMaster, RomRaider, MegaSquirt, Woolich Racing Tuned)
 - `.log` - Standard log files
 - `.txt` - Text-based log files
 - `.mlg` - MegaLogViewer binary (Speeduino/rusEFI)

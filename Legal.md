@@ -38,6 +38,7 @@ The following trademarks are the property of their respective owners:
 | **RomRaider** | RomRaider project |
 | **Subaru** | Subaru Corporation |
 | **MegaSquirt** | Bowling and Grippo |
+| **Woolich Racing**, **Woolich Racing Tuned** | Woolich Racing |
 | **AEM** | AEM Performance Electronics |
 | **MoTeC** | MoTeC Pty Ltd |
 | **MaxxECU** | MaxxECU |

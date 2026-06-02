@@ -14,7 +14,8 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | AiM | Full Support | `.xrk`, `.drk` | No (native format) |
 | Link ECU | Full Support | `.llg` | No (native format) |
 | Emerald | Full Support | `.lg1`, `.lg2` | No (native format) |
-| MegaSquirt | Coming Soon | - | - |
+| MegaSquirt | Full Support | `.csv`, `.msl` | Yes (from TunerStudio) |
+| Woolich Racing Tuned | Full Support | `.csv` | Yes (from WRT software) |
 | AEM | Coming Soon | - | - |
 | MaxxECU | Coming Soon | - | - |
 | MoTeC | Coming Soon | - | - |
@@ -347,6 +348,7 @@ UltraLog automatically detects the ECU format based on file contents:
 5. **AiM:** Identifies `<hCNF` tag in XRK/DRK files
 6. **Link ECU:** Identifies `lf3` magic bytes in LLG files
 7. **Emerald:** Identifies `.lg1`/`.lg2` file pair
+8. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
 
 You don't need to specify the format - just load the file.
 
@@ -638,6 +640,46 @@ Depends on your Emerald ECU model and configuration. Common channels include:
 - **TunerStudio format:** The log file must be exported from TunerStudio (starts with "Tune Datalog export")
 - **Channel variability:** Available channels depend on your TunerStudio dashboard configuration
 - **Compatible software:** TunerStudio MS, TunerStudio Lite, Honda Tuning Studio, MegaLogViewer
+
+---
+
+## Woolich Racing Tuned - Full Support
+
+- **File type:** CSV datalogs exported from Woolich Racing Tuned (WRT) flash-tuning software
+- **Supported devices:** Yamaha, Kawasaki, Suzuki, Honda, and BMW sportbike ECUs flashed and logged through the WRT datalogger
+- **Features:** `HH:MM:SS.mmm` timestamp parsing normalized to relative seconds, boolean channel parsing (`Clutch In` True/False → 1/0), automatic unit inference, trailing-comma handling
+
+### Supported File Format
+
+Woolich logs are plain comma-delimited CSV with a `Log Time` column first and a trailing comma on every row:
+
+```text
+Log Time,RPM,TPS,IAP,AFR,Gear,Clutch In,Coolant Temp,IAT,
+00:00:00.040,0,0.00,100.00,0.0,0,False,24.0,25.0,
+00:00:00.100,1224,12.50,59.00,13.2,0,True,92.0,26.0,
+```
+
+### How to Export from Woolich Racing Tuned
+
+1. Open your logged session in the Woolich Racing Tuned software
+2. Use the **Export to CSV** option from the logging/data view
+3. Load the resulting `.csv` file directly into UltraLog
+
+### Supported Data
+
+- RPM, TPS (throttle position), IAP (intake air pressure)
+- AFR (air-fuel ratio)
+- Gear, Clutch In (boolean)
+- Coolant Temp, IAT (intake air temperature)
+- Any additional channels selected in the WRT logging configuration
+
+### Timestamp Handling
+
+The `Log Time` column is wall-clock elapsed time formatted as `HH:MM:SS.mmm`. UltraLog converts it to seconds and normalizes the first sample to `t = 0`.
+
+### Unit Handling
+
+WRT exports do not embed units in the header, so UltraLog infers conventional units from each channel name (e.g. RPM → RPM, IAP → kPa, temps → °C, TPS → %, AFR → AFR). Boolean channels such as `Clutch In` are charted as 1 (True) / 0 (False).
 
 ---
 

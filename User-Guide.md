@@ -88,7 +88,7 @@ Click an icon to open that panel. Click it again to close the panel.
 
 | Extension | Format | ECU System |
 |-----------|--------|------------|
-| `.csv` | CSV text files | Haltech, ECUMaster, RomRaider |
+| `.csv` | CSV text files | Haltech, ECUMaster, RomRaider, MegaSquirt, Woolich Racing Tuned |
 | `.log` | Standard log files | Various |
 | `.txt` | Text-based log files | Various |
 | `.mlg` | MegaLogViewer binary | Speeduino/rusEFI |
@@ -123,7 +123,7 @@ Click an icon to open that panel. Click it again to close the panel.
 After loading, the Files panel shows:
 
 - **File name**
-- **ECU type** (Haltech, ECUMaster, Speeduino, AiM, Link, Emerald, etc.)
+- **ECU type** (Haltech, ECUMaster, Speeduino, AiM, Link, Emerald, MegaSquirt, Woolich, etc.)
 - **Channel count**
 - **Duration**
 - **Delete button** to remove the file
