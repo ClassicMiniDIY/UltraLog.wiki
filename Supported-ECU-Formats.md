@@ -345,16 +345,26 @@ MLG files include precise timestamps for each record, which UltraLog uses for:
 
 ## Format Auto-Detection
 
-UltraLog automatically detects the ECU format based on file contents:
+UltraLog automatically detects the ECU format based on file contents. Binary formats are checked first:
 
-1. **Haltech:** Looks for `%DataLog%` header
-2. **ECUMaster:** Identifies semicolon/tab-delimited CSV with `TIME` column
-3. **RomRaider:** Identifies comma-delimited CSV starting with `Time` column
-4. **Speeduino/rusEFI:** Identifies `MLVLG` binary header
-5. **AiM:** Identifies `<hCNF` tag in XRK/DRK files
-6. **Link ECU:** Identifies `lf3` magic bytes in LLG files
-7. **Emerald:** Identifies `.lg1`/`.lg2` file pair
-8. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
+1. **AiM:** Identifies `<hCNF` tag in XRK/DRK files
+2. **Speeduino/rusEFI:** Identifies `MLVLG` binary header
+3. **Link ECU:** Identifies `lf3` magic bytes in LLG files
+4. **Emerald:** Identifies `.lg1`/`.lg2` file pair
+
+Then text formats, each by its own fingerprint:
+
+5. **MHD Tuning:** Identifies the leading `#` metadata block (`#Ecu CALID`, `#Ecu PRGID`) or the tune-file header column
+6. **RaceChrono:** Identifies the "created using RaceChrono" banner plus the `Format,N` metadata line
+7. **MegaSquirt:** Identifies TunerStudio datalog markers in the header
+8. **ECUMaster:** Identifies semicolon/tab-delimited CSV with `TIME` column
+9. **BlueDriver:** Identifies BlueDriver's export header (UTF-16 files are decoded first)
+10. **Motorsport Electronics:** Identifies a first column of exactly `Time` with ME Tuner channel markers — checked before RomRaider because ME Tuner logs seconds where RomRaider logs milliseconds
+11. **RomRaider:** Identifies comma-delimited CSV starting with a `Time` column (also the catch-all for generic OBD-II apps such as OBDLink; the time unit is read from the header)
+12. **Locomotive:** Identifies the `TimeStamp:` / `Customer:` metadata header lines
+13. **DynamicEFI:** Identifies the EBL WhatsUp `RUNTIME` column layout
+14. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
+15. **Haltech:** Looks for `%DataLog%` header (also the final fallback in the chain)
 
 You don't need to specify the format - just load the file.
 
