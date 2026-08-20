@@ -17,6 +17,11 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | MegaSquirt | Full Support | `.csv`, `.msl` | Yes (from TunerStudio) |
 | Woolich Racing Tuned | Full Support | `.csv` | Yes (from WRT software) |
 | RaceChrono | Full Support | `.csv` (v3) | Yes (CSV v3 export) |
+| MHD Tuning | Full Support | `.csv` | Yes (from MHD Tuning app) |
+| BlueDriver OBD-II | Full Support | `.csv` | Yes (from BlueDriver app) |
+| Motorsport Electronics | Full Support | `.csv` | Yes (from ME Tuner software) |
+| DynamicEFI | Full Support | `.csv` | Yes (from EBL WhatsUp software) |
+| Locomotive | Full Support | `.csv` | Yes (from datalogger export) |
 | AEM | Coming Soon | - | - |
 | MaxxECU | Coming Soon | - | - |
 | MoTeC | Coming Soon | - | - |
@@ -733,6 +738,217 @@ The `timestamp` column is unix time. UltraLog re-bases it so the first record is
 ### GPS Track Map
 
 Because latitude/longitude arrive in decimal degrees under their standard names, the GPS Track Map works immediately: lap detection, channel-colored track polyline, and cursor sync.
+
+---
+
+## MHD Tuning - Full Support
+
+- **File type:** CSV datalogs exported from the MHD Tuning flashing/logging app
+- **Supported devices:** BMW N54, N55, S55, B58, and other platforms flashed and logged with MHD Tuning
+- **Features:** Skips the leading `#` metadata block, UTF-8 BOM handling, unit extraction from column headers, MHD's `*`-for-degree notation normalized to °
+
+### Supported File Format
+
+MHD logs are comma-delimited CSV with a leading block of `#`-prefixed metadata lines, then a header row whose first column is `Time` and whose channel names carry their unit in trailing parentheses:
+
+```text
+#Encoding: UTF-8
+#Ecu CALID: 
+#Ecu PRGID: 7616431
+#VIN: REDACTED
+Time,Boost (Bar),Coolant (*C),RPM (RPM),Gear (-),MHD 5.26 IJE0S ST2V7.bin
+539.607,-0.479,89,1346,2,0
+539.742,-0.466,89,1350,2,0
+```
+
+### How to Export from MHD Tuning
+
+1. Open the logged session in the MHD Tuning app
+2. Use the log export option to save the session as CSV
+3. Load the resulting `.csv` file directly into UltraLog
+
+### Supported Data
+
+- Boost and boost target, wastegate duty cycle (WGDC)
+- RPM, coolant and intake air temperature, engine load
+- Per-cylinder ignition timing correction
+- Lambda/AFR per bank, short-term fuel trim per bank
+- Fuel rail pressure, gear, torque
+- Any additional channel selected in the MHD logging configuration
+
+### Metadata Block
+
+MHD writes a leading block of `#`-prefixed lines before the header row (`#Encoding`, `#Ecu CALID`, `#Ecu PRGID`, `#VIN`). UltraLog reads these into log metadata, then skips past them to find the header row. This preamble is also why MHD detection runs against the raw file text ahead of the rest of the format-detection chain, rather than after the generic comment-stripping step every other CSV parser sees.
+
+The final header column is normally the active tune file name (e.g. `MHD 5.26 IJE0S ST2V7.bin`) — UltraLog captures this in log metadata rather than treating it as a channel.
+
+### Degree Notation
+
+MHD substitutes `*` for the degree sign in channel headers: `(*C)` normalizes to °C, `(*)` to °, and `(*CRK)` to °CRK. A unit of `-` means the channel is unitless (e.g. `Gear (-)`).
+
+### Missing Data
+
+Unparseable or blank fields are filled with the last successfully parsed value for that column (`0.0` before the first valid sample), the same approach used by the Haltech and ECUMaster parsers. This keeps every row aligned with the channel list instead of shifting later columns when one field fails to parse.
+
+---
+
+## BlueDriver OBD-II - Full Support
+
+- **File type:** CSV log exports from the BlueDriver Bluetooth OBD-II scan tool app
+- **Supported devices:** Any vehicle with an OBD-II port, scanned through a BlueDriver Bluetooth adapter
+- **Features:** Automatic channel/unit extraction from parenthesized header units, UTF-16 file handling
+
+### Supported File Format
+
+BlueDriver exports a UTF-16-encoded CSV (with a byte-order mark) containing a title line, a date line, then a header row and comma-separated data. Time is in decimal seconds:
+
+```text
+BlueDriver Data Log
+Jan 16, 2026
+Time(s), Engine RPM (rpm), Voltage (V)
+0.00, 850, 14.2
+0.50, 900, 14.1
+1.00, 950, 14.0
+```
+
+### How to Export from BlueDriver
+
+1. Open the logged session in the BlueDriver app
+2. Use the app's export/share option to save the session as CSV
+3. Load the resulting `.csv` file directly into UltraLog
+
+### Supported Data
+
+- Every OBD-II PID logged by the session: RPM, vehicle speed, coolant temperature, MAF
+- Fuel trims (short-term/long-term)
+- O2 sensor readings and voltages (e.g. "O2 Bank 1 - Sensor 2 - Oxygen Sensor Voltage")
+- Any additional PID selected in the BlueDriver live-data view
+
+### Character Encoding
+
+BlueDriver writes its CSV as UTF-16 with a byte-order mark, unlike nearly every other supported format, which is UTF-8. UltraLog detects and decodes this automatically — no manual conversion needed before loading the file.
+
+### Missing Data
+
+Empty or unparseable cells are recorded as `NaN` rather than filled from the previous value, so a PID the scan tool briefly failed to read shows as a genuine gap instead of a flat line.
+
+---
+
+## Motorsport Electronics - Full Support
+
+- **File type:** CSV exports from the ME Tuner software used with Motorsport Electronics ECUs
+- **Supported devices:** ME221, ME442, and other Motorsport Electronics ECUs — common on turbo/supercharged MX-5s, Ford Focus ST150, Honda S2000, Toyota Starlet, Mitsubishi Evo, and similar builds
+- **Features:** Automatic unit inference from channel names, since ME Tuner does not embed units in the header
+
+### Supported File Format
+
+ME Tuner logs are comma-delimited CSV with `Time` (seconds since logging start) as the first column, followed by ME-specific channel names:
+
+```text
+Time, Marker, RPM, Sync status, Lost sync count, Injector duty, MAP Raw, MAP, TPS Raw, TPS, ...
+0.11,0,1104.00,2.00,0.00,0.64,5908.00,27.05,5870.00,0.00,...
+0.22,0,1105.00,2.00,0.00,0.64,5924.00,27.09,5881.00,0.00,...
+```
+
+### How to Export from ME Tuner
+
+1. Open the logged session in ME Tuner
+2. Use the software's log export option to save the session as CSV
+3. Load the resulting `.csv` file directly into UltraLog
+
+### Supported Data
+
+- RPM, MAP, TPS (raw and calibrated), primary/secondary load
+- Injector duty cycle, base and total VE, fuel trims (CLT/IAT/idle/knock/lambda)
+- Ignition advance (base table, knock modifier, CLT/IAT add), dwell
+- Coolant and intake air temperature, battery voltage
+- Boost open/closed-loop duty and target, wideband AFR/lambda status
+- Drive-by-wire (DBW) status and throttle plate position
+- Any additional channel logged in the ME Tuner configuration
+
+### Detection Against RomRaider
+
+ME Tuner's header also starts with a bare `Time` column — the same fingerprint the RomRaider/generic-CSV parser looks for. RomRaider treats an un-annotated `Time` column as milliseconds, which would scale ME221 timestamps 1000x too small. UltraLog fingerprints ME Tuner files by requiring several ME221-specific column names (`Sync status`, `Lost sync count`, `MAP Raw`, `WBO2 Curr. AFR`, and others) alongside the bare `Time` header, and runs this check before the RomRaider chain so ME Tuner exports are never misread as millisecond timestamps.
+
+---
+
+## DynamicEFI - Full Support
+
+- **File type:** CSV exports from DynamicEFI's EBL WhatsUp software, used with modified GM TBI (Throttle Body Injection) systems
+- **Supported devices:** GM TBI-based engines logged through EBL WhatsUp
+- **Features:** GM TBI channel abbreviations mapped to display units, Y/N flag and gear-letter parsing, sub-second timestamp interpolation
+
+### Supported File Format
+
+EBL WhatsUp exports comma-delimited CSV with a trailing comma on every row, a `RUNTIME` column in `HH:MM:SS` format, and GM TBI-specific channel abbreviations:
+
+```text
+RUNTIME,RPM,MPH,MAP,PSI,BRO,VAC,VE%,TPS,CTS,IAT,I/C,O2,G/S,SA,...,BLM,BPC,IAC,AFR,WB,...
+00:00:00,   0,  0, 98,  0, 98,  0, 72,  0, 72, 69, 72, 451,  0,10, 0,...
+00:01:53, 775,  0, 35,  0, 98, 63, 38,  0,100, 69, 99, 743, 17,25, 0,...
+```
+
+### How to Export
+
+EBL WhatsUp logs natively to a `.dat` raw serial stream; use the software's CSV export option to convert a logged session, then load the resulting `.csv` file directly into UltraLog.
+
+### Supported Data
+
+- RPM, road speed (MPH), MAP/BRO (kPa), boost/vacuum (PSI/inHg)
+- VE%, TPS, injector pulse width (base/actual/AE)
+- Coolant and intake air temperature (°F), O2 sensor (mV), airflow (g/s)
+- Spark advance, BLM/BPC fuel trims, IAC steps
+- AFR/wideband, and Y/N flag or gear-letter channels (e.g. Park/Neutral)
+- Any additional channel logged by EBL WhatsUp
+
+### RUNTIME Resolution and Timestamp Interpolation
+
+EBL WhatsUp's `RUNTIME` column only has 1-second resolution, but the underlying data is sampled much faster. UltraLog distributes the multiple samples that share a `RUNTIME` value evenly across that second so the time axis stays smooth instead of stair-stepping. It also detects `RUNTIME` resets — the column wrapping back to `00:00:00` mid-session — and continues the time axis monotonically with a 1-second gap rather than jumping backwards.
+
+### Flag and Gear Values
+
+GM TBI channel values include letter/flag codes alongside numbers: `Y`/`N` map to 1/0, `P/N` (Park/Neutral) maps to 0, and gear letters map to `D` = 4, `R` = -1, `L` = 1.
+
+---
+
+## Locomotive - Full Support
+
+- **File type:** CSV exports from a locomotive datalogger
+- **Supported devices:** Locomotive control/monitoring systems that export a `TimeStamp:`/`Customer:`/`UnitNumber:` metadata header followed by day-of-week-prefixed data rows
+- **Features:** Wall-clock timestamp parsing, metadata extraction (customer, unit number, software version), parallel row parsing for large logs
+
+### Supported File Format
+
+Locomotive logs start with five metadata lines, a blank line, then a comma-delimited header row, followed by data rows that begin with a day-of-week abbreviation:
+
+```text
+TimeStamp: Sat Nov 15 19:00:03 2025
+Customer: VLi
+UnitNumber: 6194
+SoftwarePartNumber: 16085
+SoftwareVersion: 33.21.04
+
+TimeStamp, CPMRst, Rc_tfnd, AB Mode, ASRstSt, ..., Eng RPM, ..., Batt V, ...
+Sat Nov 15 19:00:03 2025, 1, 1, 1, 2, ..., 2907, ..., 64.0000000000, ...
+```
+
+### How to Export
+
+Export the session log as CSV from your locomotive datalogger software, then load the resulting `.csv` file directly into UltraLog.
+
+### Supported Data
+
+- Hundreds of locomotive control and diagnostic channels: engine RPM, battery voltage, traction motor and alternator status, brake and throttle position, cab signal states, and fault/status flags across the locomotive's control systems
+- Exact channel set depends on the datalogger configuration and locomotive model
+- Channels carry no unit metadata in the source file, so all values display unitless
+
+### Metadata
+
+Locomotive logs carry session metadata in their first five lines, which UltraLog reads into log metadata rather than treating as channels: `TimeStamp`, `Customer`, `UnitNumber`, `SoftwarePartNumber`, and `SoftwareVersion`.
+
+### Timestamp Handling
+
+Each data row starts with a full wall-clock timestamp (e.g. `Sat Nov 15 19:00:03 2025`), not an elapsed-time column. UltraLog parses this `<weekday> <month> <day> <HH:MM:SS> <year>` format, converts it to seconds, and normalizes the first sample to `t = 0`.
 
 ---
 

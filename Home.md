@@ -15,7 +15,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 - **Multi-channel visualization** - Plot up to 10 data channels simultaneously
 - **High-performance** - LTTB downsampling handles millions of data points smoothly
-- **Multiple ECU support** - Haltech, ECUMaster EMU Pro, RomRaider, Speeduino/rusEFI, AiM, Link ECU, Emerald, MegaSquirt, Woolich Racing Tuned
+- **Multiple ECU support** - Haltech, ECUMaster EMU Pro, RomRaider, Speeduino, rusEFI, AiM, Link ECU, Emerald, MegaSquirt, MHD Tuning, Motorsport Electronics, Woolich Racing Tuned, BlueDriver, DynamicEFI, Locomotive, and RaceChrono
 - **Advanced analysis tools** - Histogram, scatter plot, signal filters, statistical analysis, AFR tools
 - **Computed channels** - Create virtual channels from mathematical formulas with time-shifting
 - **Cross-platform** - Windows, macOS, and Linux
@@ -24,19 +24,26 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 ## Supported ECU Systems
 
-| ECU System         | Status       | File Format             |
-| ------------------ | ------------ | ----------------------- |
-| Haltech            | Full Support | CSV from NSP            |
-| ECUMaster EMU Pro  | Full Support | CSV export              |
-| RomRaider          | Full Support | CSV from Logger         |
-| Speeduino / rusEFI | Full Support | MLG binary              |
-| AiM                | Full Support | XRK/DRK binary          |
-| Link ECU           | Full Support | LLG binary              |
-| Emerald            | Full Support | LG1/LG2 binary          |
-| MegaSquirt         | Full Support | CSV from TunerStudio    |
-| Woolich Racing Tuned | Full Support | CSV from WRT software  |
-| AEM                | Coming Soon  | -                       |
-| MoTeC              | Coming Soon  | -                       |
+| ECU System              | Status       | File Format              |
+| ----------------------- | ------------ | ------------------------ |
+| Haltech                 | Full Support | CSV from NSP             |
+| ECUMaster EMU Pro       | Full Support | CSV export               |
+| RomRaider               | Full Support | CSV from Logger          |
+| Speeduino               | Full Support | MLG binary               |
+| rusEFI                  | Full Support | MLG binary               |
+| AiM                     | Full Support | XRK/DRK binary           |
+| Link ECU                | Full Support | LLG binary               |
+| Emerald                 | Full Support | LG1/LG2 binary           |
+| MegaSquirt              | Full Support | CSV from TunerStudio     |
+| Woolich Racing Tuned    | Full Support | CSV from WRT software    |
+| MHD Tuning              | Full Support | CSV from MHD app         |
+| BlueDriver OBD-II       | Full Support | CSV from BlueDriver app  |
+| Motorsport Electronics  | Full Support | CSV from ME Tuner        |
+| DynamicEFI              | Full Support | CSV from EBL WhatsUp     |
+| Locomotive              | Full Support | CSV from datalogger      |
+| RaceChrono              | Full Support | CSV v3 export            |
+| AEM                     | Coming Soon  | -                        |
+| MoTeC                   | Coming Soon  | -                        |
 
 ## System Requirements
 
