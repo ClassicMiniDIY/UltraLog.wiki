@@ -14,7 +14,8 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | AiM | Full Support | `.xrk`, `.drk` | No (native format) |
 | Link ECU | Full Support | `.llg` | No (native format) |
 | Emerald | Full Support | `.lg1`, `.lg2` | No (native format) |
-| MegaSquirt | Full Support | `.csv`, `.msl` | Yes (from TunerStudio) |
+| MegaSquirt | Full Support | `.csv` | Yes (from TunerStudio) |
+| TunerStudio MSL | Full Support | `.msl` | Yes (TunerStudio legacy ASCII, or RealDash) |
 | Woolich Racing Tuned | Full Support | `.csv` | Yes (from WRT software) |
 | RaceChrono | Full Support | `.csv` (v3) | Yes (CSV v3 export) |
 | MHD Tuning | Full Support | `.csv` | Yes (from MHD Tuning app) |
@@ -357,14 +358,15 @@ Then text formats, each by its own fingerprint:
 5. **MHD Tuning:** Identifies the leading `#` metadata block (`#Ecu CALID`, `#Ecu PRGID`) or the tune-file header column
 6. **RaceChrono:** Identifies the "created using RaceChrono" banner plus the `Format,N` metadata line
 7. **MegaSquirt:** Identifies TunerStudio datalog markers in the header
-8. **ECUMaster:** Identifies semicolon/tab-delimited CSV with `TIME` column
-9. **BlueDriver:** Identifies BlueDriver's export header (UTF-16 files are decoded first)
-10. **Motorsport Electronics:** Identifies a first column of exactly `Time` with ME Tuner channel markers — checked before RomRaider because ME Tuner logs seconds where RomRaider logs milliseconds
-11. **RomRaider:** Identifies comma-delimited CSV starting with a `Time` column (also the catch-all for generic OBD-II apps such as OBDLink; the time unit is read from the header)
-12. **Locomotive:** Identifies the `TimeStamp:` / `Customer:` metadata header lines
-13. **DynamicEFI:** Identifies the EBL WhatsUp `RUNTIME` column layout
-14. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
-15. **Haltech:** Looks for `%DataLog%` header (also the final fallback in the chain)
+8. **TunerStudio MSL:** Identifies a tab-delimited `Time` header row followed by a units row naming a time unit (`sec`, `s`, `ms`) — that units row is what separates MSL from every other tab-delimited `Time`-first export
+9. **ECUMaster:** Identifies semicolon/tab-delimited CSV with `TIME` column
+10. **BlueDriver:** Identifies BlueDriver's export header (UTF-16 files are decoded first)
+11. **Motorsport Electronics:** Identifies a first column of exactly `Time` with ME Tuner channel markers — checked before RomRaider because ME Tuner logs seconds where RomRaider logs milliseconds
+12. **RomRaider:** Identifies comma-delimited CSV starting with a `Time` column (also the catch-all for generic OBD-II apps such as OBDLink; the time unit is read from the header)
+13. **Locomotive:** Identifies the `TimeStamp:` / `Customer:` metadata header lines
+14. **DynamicEFI:** Identifies the EBL WhatsUp `RUNTIME` column layout
+15. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
+16. **Haltech:** Looks for `%DataLog%` header (also the final fallback in the chain)
 
 You don't need to specify the format - just load the file.
 
@@ -656,6 +658,41 @@ Depends on your Emerald ECU model and configuration. Common channels include:
 - **TunerStudio format:** The log file must be exported from TunerStudio (starts with "Tune Datalog export")
 - **Channel variability:** Available channels depend on your TunerStudio dashboard configuration
 - **Compatible software:** TunerStudio MS, TunerStudio Lite, Honda Tuning Studio, MegaLogViewer
+- **`.msl` files:** Those use a different layout and are handled by the TunerStudio MSL parser below
+
+---
+
+## TunerStudio MSL - Full Support
+
+- **File type:** Tab-delimited legacy ASCII datalogs (`.msl`)
+- **Where they come from:** TunerStudio's Data Logging menu, and third-party dashes that write the same dialect — notably RealDash, which logs a Speeduino over Bluetooth straight to `.msl` with no cable and no conversion step
+- **Supported devices:** Speeduino, MegaSquirt, and any ECU logged through TunerStudio or RealDash
+- **Features:** Units read from the row beneath the header, optional firmware/capture-date preamble, `MARK` lines skipped, blank and non-numeric fields carried forward from the last known value, clock columns converted to seconds since midnight, monotonic time enforced across concatenated sessions
+
+### Format Layout
+
+```text
+Time    SecL    RPM     MAP     ...     GPS Latitude    GPS Longitude   GPS Time
+sec     s       RPM     kPa     ...     lat             lon             time
+0.0     202.0   965.0   33.0    ...     -26.253315      -51.06884       21:51
+```
+
+Row 1 is the channel names, row 2 is the unit for each column, and everything after is data. UltraLog reads the time unit from that second row, so a log in milliseconds scales correctly instead of being read as seconds.
+
+### Supported Data
+
+- RPM, MAP, TPS, MAT, CLT, Battery Voltage
+- AFR and AFR2, EGO corrections
+- Pulse Width, VE, Duty Cycle (per bank)
+- Spark Advance, MAF, Boost (bar and psi), Acceleration
+- Speed, and GPS Latitude / Longitude / Altitude / Speed / Date / Time
+
+### Important Notes
+
+- **Track Map works out of the box:** GPS columns keep their exported names, so a logged session draws the track with lap detection and channel coloring
+- **Non-numeric columns:** `GPS Date` is text (`18.8.2026`) and has no numeric meaning, so it reads as the last known value. `GPS Time` is converted to seconds since midnight and does plot
+- **Blank fields:** RealDash leaves GPS fields blank until it gets a fix. Those rows carry the previous value forward rather than dropping to zero mid-log
+- **Not the same as the MegaSquirt CSV:** TunerStudio's comma-delimited CSV export is handled by the MegaSquirt parser above. Both are supported; UltraLog picks the right one automatically
 
 ---
 
