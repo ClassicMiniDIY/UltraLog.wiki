@@ -277,13 +277,15 @@ Click the **Tools** icon (🔧) in the activity bar to open the Tools panel.
 
 ### Available Tools
 
-The Tools panel provides access to three major analysis tools:
+The tool switcher at the top of the main window has five tools:
 
-1. **Scatter Plot**
-2. **Histogram**
-3. **Analysis**
+1. **Log Viewer** (`Ctrl/Cmd + 1`)
+2. **Scatter Plots** (`Ctrl/Cmd + 2`)
+3. **Histogram** (`Ctrl/Cmd + 3`)
+4. **Lambda Delay** (`Ctrl/Cmd + 4`) — see [Tuning Table Generators](Tuning-Table-Generators)
+5. **Accel Enrichment** (`Ctrl/Cmd + 5`) — see [Tuning Table Generators](Tuning-Table-Generators)
 
-Use the selector at the top of the Tools panel to switch between tools.
+The Tools panel also opens the **Analysis** window and lists the table generators with their current status.
 
 ---
 
@@ -351,6 +353,12 @@ The histogram creates 2D heatmap visualizations for analyzing channel distributi
 - **RPM vs TPS heatmap** - Visualize where you spend time driving
 - **Boost vs RPM colored by AFR** - See AFR distribution across the boost/RPM map
 - **MAP vs Timing** - Identify timing patterns across load ranges
+
+---
+
+### Table Generators
+
+**Lambda Delay** and **Accel Enrichment** mine your logs for events and build tuning tables binned by RPM × load or RPM × throttle rate, with per-cell sample counts and confidence, an event inspector, and CSV, clipboard, PNG and PDF export. Setup lives in the Tool Properties panel; the table fills the center panel. They are covered on their own page: [Tuning Table Generators](Tuning-Table-Generators).
 
 ---
 
@@ -821,6 +829,7 @@ Non-intrusive notifications appear for:
 | `Ctrl/Cmd + O` | Open file |
 | `Ctrl/Cmd + W` | Close current tab |
 | `Ctrl/Cmd + E` | Export PNG |
+| `Ctrl/Cmd + 1` … `5` | Switch tool (Log Viewer, Scatter Plots, Histogram, Lambda Delay, Accel Enrichment) |
 
 ### Playback Shortcuts
 
