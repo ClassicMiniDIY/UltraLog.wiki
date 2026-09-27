@@ -579,54 +579,28 @@ Emerald uses a dual-file binary format:
 
 ### Supported Channels
 
-Depends on your Emerald ECU model and configuration. Common channels include:
+The `.lg2` file stores a channel ID for each of the 8 logger slots. UltraLog maps these IDs to channels:
 
-**Engine Parameters**
+| EM Soft label | UltraLog channel | Unit | Status |
+|---------------|------------------|------|--------|
+| Engine Speed | RPM | RPM | Confirmed |
+| Throttle Pos | TPS | % | Confirmed |
+| AFR/Lambda | Lambda Sensor | V | Confirmed (see note) |
+| MAP | MAP | kPa | Confirmed |
+| Ign Adv | Ignition Advance | ° | Confirmed (see note) |
+| Inj Duration | Inj Duration | % | Confirmed |
+| BoostPWM | Boost PWM | % | Confirmed |
+| Load site | Load Site | 0-15 | Confirmed |
+| AirTemp | Air Temp | °C | Not yet confirmed |
+| CoolantTemp | Coolant Temp | °C | Not yet confirmed |
 
-- Engine RPM
-- Throttle Position (TPS)
-- Manifold Absolute Pressure (MAP)
-- Engine Load
+Other channel IDs show as `Channel N (ID x)` with the raw value, or use a name that is not yet confirmed. If a channel shows the wrong name or value, open an issue and attach the `.lg1`/`.lg2` pair and a screenshot of the same point in EM Soft.
 
-**Fuel System**
+**Notes:**
 
-- Lambda (AFR)
-- Fuel Pressure
-- Fuel Temperature
-- Injector Pulse Width
-
-**Boost Control**
-
-- Boost Target
-- Boost Duty Cycle
-- Actual Boost Pressure
-
-**Ignition System**
-
-- Ignition Advance
-- Dwell Time
-
-**Temperatures**
-
-- Coolant Temperature
-- Air Intake Temperature
-- Oil Temperature
-- Exhaust Temperature (if fitted)
-
-**Pressures**
-
-- Oil Pressure
-- Fuel Pressure
-
-**Electrical**
-
-- Battery Voltage
-
-**Custom Channels**
-
-- Analog inputs
-- Digital inputs
-- Calculated channels (if configured in ECU)
+- **Lambda Sensor** is the K6's own lambda input in volts (0-1 V). If a wideband controller feeds that input, convert the voltage to AFR with a computed channel (see [Computed Channels](User-Guide#computed-channels)) that uses your controller's output curve.
+- **Ignition Advance** uses an offset worked out from log data (5.5° at idle, 14-17° at full boost on a turbo engine). Compare it with EM Soft for your log before you use it for tuning.
+- **MAP** is stored in the pressure unit the EM Soft logger was set to. UltraLog reads that setting from the `.lg2` file and always shows kPa.
 
 ### Important Notes
 
