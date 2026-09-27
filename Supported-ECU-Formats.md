@@ -601,7 +601,7 @@ Other channel IDs show as `Channel N (ID x)` with the raw value, or use a name t
 - **Lambda Sensor Voltage** is the K6's own lambda input in volts (0-1 V). If a wideband controller feeds that input, convert the voltage to AFR with a computed channel (see [Computed Channels](User-Guide#computed-channels)) that uses your controller's output curve.
 - **Ignition Advance** uses an offset worked out from log data (5.5° at idle, 14-17° at full boost on a turbo engine). Compare it with EM Soft for your log before you use it for tuning.
 - **MAP** is stored in the pressure unit the EM Soft logger was set to. UltraLog reads that setting from the `.lg2` file and shows kPa. Only the kPa and bar settings are supported; with any other setting MAP values are wrong.
-- If a log has two channels with the same name, the second one gets its channel ID added, for example `Ignition Advance (ID 24)`.
+- If a log has two channels with the same name, the confirmed one keeps the plain name and the other gets its channel ID added, for example `Ignition Advance (ID 21)`.
 
 ### Important Notes
 
