@@ -361,7 +361,7 @@ Then text formats, each by its own fingerprint:
 8. **TunerStudio MSL:** Identifies a tab-delimited `Time` header row followed by a units row naming a time unit (`sec`, `s`, `ms`) — that units row is what separates MSL from every other tab-delimited `Time`-first export
 9. **ECUMaster:** Identifies semicolon/tab-delimited CSV with `TIME` column
 10. **BlueDriver:** Identifies BlueDriver's export header (UTF-16 files are decoded first)
-11. **Motorsport Electronics:** Identifies a first column of exactly `Time` with ME Tuner channel markers — checked before RomRaider because ME Tuner logs seconds where RomRaider logs milliseconds
+11. **Motorsport Electronics:** Identifies a first column of exactly `Time` followed by ME Tuner's `Marker` column (or ME221 channel names) — checked before RomRaider because ME Tuner logs seconds where RomRaider logs milliseconds
 12. **RomRaider:** Identifies comma-delimited CSV starting with a `Time` column (also the catch-all for generic OBD-II apps such as OBDLink; the time unit is read from the header)
 13. **Locomotive:** Identifies the `TimeStamp:` / `Customer:` metadata header lines
 14. **DynamicEFI:** Identifies the EBL WhatsUp `RUNTIME` column layout
@@ -864,12 +864,20 @@ Empty or unparseable cells are recorded as `NaN` rather than filled from the pre
 
 ### Supported File Format
 
-ME Tuner logs are comma-delimited CSV with `Time` (seconds since logging start) as the first column, followed by ME-specific channel names:
+ME Tuner logs are comma-delimited CSV with `Time` (seconds since logging start) as the first column and `Marker` as the second, followed by the channels picked in the ME Tuner log setup. A full ME221 log looks like this:
 
 ```text
 Time, Marker, RPM, Sync status, Lost sync count, Injector duty, MAP Raw, MAP, TPS Raw, TPS, ...
 0.11,0,1104.00,2.00,0.00,0.64,5908.00,27.05,5870.00,0.00,...
 0.22,0,1105.00,2.00,0.00,0.64,5924.00,27.09,5881.00,0.00,...
+```
+
+A log with a short custom channel list, such as this ME442 export, loads the same way:
+
+```text
+Time, Marker, RPM, MAP, Coolant Temp., DBW A Pedal Pos Raw 1, Lambda Ext. AFR, DBW A Sens. Status, ALS Status
+0.11,0,1004.00,35.70,59.00,0.00,12.04,0.00,0.00
+0.22,0,1004.00,35.64,59.00,0.00,12.04,0.00,0.00
 ```
 
 ### How to Export from ME Tuner
@@ -888,9 +896,11 @@ Time, Marker, RPM, Sync status, Lost sync count, Injector duty, MAP Raw, MAP, TP
 - Drive-by-wire (DBW) status and throttle plate position
 - Any additional channel logged in the ME Tuner configuration
 
+Raw ADC channels (`MAP Raw`, `Coolant temperature Raw`, ...) and status channels (`Sync status`, `ALS Status`, ...) are shown without a unit, so the unit preferences never convert them.
+
 ### Detection Against RomRaider
 
-ME Tuner's header also starts with a bare `Time` column — the same fingerprint the RomRaider/generic-CSV parser looks for. RomRaider treats an un-annotated `Time` column as milliseconds, which would scale ME221 timestamps 1000x too small. UltraLog fingerprints ME Tuner files by requiring several ME221-specific column names (`Sync status`, `Lost sync count`, `MAP Raw`, `WBO2 Curr. AFR`, and others) alongside the bare `Time` header, and runs this check before the RomRaider chain so ME Tuner exports are never misread as millisecond timestamps.
+ME Tuner's header also starts with a bare `Time` column — the same fingerprint the RomRaider/generic-CSV parser looks for. RomRaider treats an un-annotated `Time` column as milliseconds, which would scale ME221 timestamps 1000x too small. UltraLog fingerprints ME Tuner files by the `Time, Marker` pair at the start of the header, which ME Tuner writes whatever channels are logged. As a fallback it also accepts a bare `Time` header with several ME221-specific column names (`Sync status`, `Lost sync count`, `MAP Raw`, `WBO2 Curr. AFR`, and others). This check runs before the RomRaider chain so ME Tuner exports are never misread as millisecond timestamps. Before v2.15.2 only the ME221 column names were checked, so an ME442 log with a short custom channel list loaded through RomRaider at 1/1000 of its real length.
 
 ---
 
