@@ -900,7 +900,7 @@ Raw ADC channels (`MAP Raw`, `Coolant temperature Raw`, ...) and status channels
 
 ### Detection Against RomRaider
 
-ME Tuner's header also starts with a bare `Time` column — the same fingerprint the RomRaider/generic-CSV parser looks for. RomRaider treats an un-annotated `Time` column as milliseconds, which would scale ME221 timestamps 1000x too small. UltraLog fingerprints ME Tuner files by the `Time, Marker` pair at the start of the header, which ME Tuner writes whatever channels are logged. As a fallback it also accepts a bare `Time` header with several ME221-specific column names (`Sync status`, `Lost sync count`, `MAP Raw`, `WBO2 Curr. AFR`, and others). This check runs before the RomRaider chain so ME Tuner exports are never misread as millisecond timestamps. Before v2.15.2 only the ME221 column names were checked, so an ME442 log with a short custom channel list loaded through RomRaider at 1/1000 of its real length.
+ME Tuner's header also starts with a bare `Time` column — the same fingerprint the RomRaider/generic-CSV parser looks for. RomRaider treats an un-annotated `Time` column as milliseconds, which would scale ME Tuner timestamps 1000x too small. UltraLog fingerprints ME Tuner files by the `Time, Marker` pair at the start of the header, which ME Tuner writes whatever channels are logged. As a fallback it also accepts a bare `Time` header with several ME221-specific column names (`Sync status`, `Lost sync count`, `MAP Raw`, `WBO2 Curr. AFR`, and others). This check runs before the RomRaider chain so ME Tuner exports are never misread as millisecond timestamps. Before v2.15.2 only the ME221 column names were checked, so an ME442 log with a short custom channel list loaded through RomRaider at 1/1000 of its real length.
 
 ---
 
