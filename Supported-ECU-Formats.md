@@ -288,6 +288,7 @@ Full support for Speeduino and rusEFI logs in MegaLogViewer (MLG) binary format.
 - **Extension:** `.mlg`
 - **Source:** Logged directly by Speeduino/rusEFI
 - **Identifier:** File begins with `MLVLG` header
+- **Channel count:** No fixed limit. Current rusEFI firmware logs over 1,000 channels; these load in UltraLog 2.16.1 and later
 
 ### No Export Required
 
