@@ -15,7 +15,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 - **Multi-channel visualization** - Plot up to 10 data channels simultaneously
 - **High-performance** - LTTB downsampling handles millions of data points smoothly
-- **Multiple ECU support** - Haltech, ECUMaster EMU Pro, RomRaider, Speeduino, rusEFI, AiM, Link ECU, Emerald, MegaSquirt, TunerStudio MSL, MHD Tuning, Motorsport Electronics, Woolich Racing Tuned, BlueDriver, DynamicEFI, Locomotive, and RaceChrono
+- **Multiple ECU support** - Haltech, ECUMaster EMU Pro, RomRaider, Speeduino, rusEFI, AiM, Link ECU, Emerald, MegaSquirt, TunerStudio MSL, MHD Tuning, Motorsport Electronics, Woolich Racing Tuned, BlueDriver, DynamicEFI, Locomotive, RaceChrono, and Torque Pro
 - **Advanced analysis tools** - Histogram, scatter plot, signal filters, statistical analysis, AFR tools
 - **Computed channels** - Create virtual channels from mathematical formulas with time-shifting
 - **Cross-platform** - Windows, macOS, and Linux
@@ -43,6 +43,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 | DynamicEFI              | Full Support | CSV from EBL WhatsUp     |
 | Locomotive              | Full Support | CSV from datalogger      |
 | RaceChrono              | Full Support | CSV v3 export            |
+| Torque Pro              | Full Support | trackLog CSV from the app |
 | AEM                     | Coming Soon  | -                        |
 | MoTeC                   | Coming Soon  | -                        |
 

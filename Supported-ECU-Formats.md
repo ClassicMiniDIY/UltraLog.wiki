@@ -23,6 +23,7 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | Motorsport Electronics | Full Support | `.csv` | Yes (from ME Tuner software) |
 | DynamicEFI | Full Support | `.csv` | Yes (from EBL WhatsUp software) |
 | Locomotive | Full Support | `.csv` | Yes (from datalogger export) |
+| Torque Pro | Full Support | `.csv` (trackLog) | No (the app writes it while logging) |
 | AEM | Coming Soon | - | - |
 | MaxxECU | Coming Soon | - | - |
 | MoTeC | Coming Soon | - | - |
@@ -357,16 +358,17 @@ Then text formats, each by its own fingerprint:
 
 5. **MHD Tuning:** Identifies the leading `#` metadata block (`#Ecu CALID`, `#Ecu PRGID`) or the tune-file header column
 6. **RaceChrono:** Identifies the "created using RaceChrono" banner plus the `Format,N` metadata line
-7. **MegaSquirt:** Identifies TunerStudio datalog markers in the header
-8. **TunerStudio MSL:** Identifies a tab-delimited `Time` header row followed by a units row naming a time unit (`sec`, `s`, `ms`) — that units row is what separates MSL from every other tab-delimited `Time`-first export
-9. **ECUMaster:** Identifies semicolon/tab-delimited CSV with `TIME` column
-10. **BlueDriver:** Identifies BlueDriver's export header (UTF-16 files are decoded first)
-11. **Motorsport Electronics:** Identifies a first column of exactly `Time` followed by ME Tuner's `Marker` column (or ME221 channel names) — checked before RomRaider because ME Tuner logs seconds where RomRaider logs milliseconds
-12. **RomRaider:** Identifies comma-delimited CSV starting with a `Time` column (also the catch-all for generic OBD-II apps such as OBDLink; the time unit is read from the header)
-13. **Locomotive:** Identifies the `TimeStamp:` / `Customer:` metadata header lines
-14. **DynamicEFI:** Identifies the EBL WhatsUp `RUNTIME` column layout
-15. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
-16. **Haltech:** Looks for `%DataLog%` header (also the final fallback in the chain)
+7. **Torque Pro:** Identifies a header row that starts with `GPS Time, Device Time` (searched in the first 64 lines)
+8. **MegaSquirt:** Identifies TunerStudio datalog markers in the header
+9. **TunerStudio MSL:** Identifies a tab-delimited `Time` header row followed by a units row naming a time unit (`sec`, `s`, `ms`) — that units row is what separates MSL from every other tab-delimited `Time`-first export
+10. **ECUMaster:** Identifies semicolon/tab-delimited CSV with `TIME` column
+11. **BlueDriver:** Identifies BlueDriver's export header (UTF-16 files are decoded first)
+12. **Motorsport Electronics:** Identifies a first column of exactly `Time` followed by ME Tuner's `Marker` column (or ME221 channel names) — checked before RomRaider because ME Tuner logs seconds where RomRaider logs milliseconds
+13. **RomRaider:** Identifies comma-delimited CSV starting with a `Time` column (also the catch-all for generic OBD-II apps such as OBDLink; the time unit is read from the header)
+14. **Locomotive:** Identifies the `TimeStamp:` / `Customer:` metadata header lines
+15. **DynamicEFI:** Identifies the EBL WhatsUp `RUNTIME` column layout
+16. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
+17. **Haltech:** Looks for `%DataLog%` header (also the final fallback in the chain)
 
 You don't need to specify the format - just load the file.
 
@@ -981,6 +983,57 @@ Locomotive logs carry session metadata in their first five lines, which UltraLog
 ### Timestamp Handling
 
 Each data row starts with a full wall-clock timestamp (e.g. `Sat Nov 15 19:00:03 2025`), not an elapsed-time column. UltraLog parses this `<weekday> <month> <day> <HH:MM:SS> <year>` format, converts it to seconds, and normalizes the first sample to `t = 0`.
+
+---
+
+## Torque Pro - Full Support
+
+- **File type:** `trackLog-*.csv` files written by the Torque Pro OBD-II app (Android)
+- **Supported devices:** Any car Torque Pro can read through an ELM327-style OBD-II adapter, plus the phone's GPS and accelerometer
+- **Features:** Millisecond timeline from the phone clock, PIDs the car never answered are hidden, logging restarts in the same file are joined, GPS Track Map support out of the box
+- **Available since:** UltraLog v2.16.0
+
+### Supported File Format
+
+Torque writes a header row of fixed phone columns followed by one column per logged PID, named `Name(unit)`. A PID with no reading in a row is written as `-`:
+
+```text
+GPS Time, Device Time, Longitude, Latitude,GPS Speed (Meters/second), Horizontal Dilution of Precision, Altitude, Bearing, G(x), G(y), G(z), G(calibrated),Engine RPM(rpm),Engine Coolant Temperature(°C),...
+Sat Jan 05 14:34:31 MST 2013,05-Jan-2013 14:32:13.526,-104.86746,39.07588,0.0,2.83,2087.4,213.3,0.19,0.95,9.57,0.0001,850.5,-,...
+```
+
+### How to Log with Torque Pro
+
+1. In Torque Pro, open **Settings > Data Logging & Upload** and pick the PIDs to log
+2. Start logging from the menu on a dashboard screen, drive, then stop logging
+3. Copy the `trackLog-*.csv` file from the `torqueLogs` folder on the phone to your computer
+4. Load the file into UltraLog
+
+If the file has only the header row, Torque recorded no samples in that session (for example, logging was started and stopped with no OBD-II connection). UltraLog shows an error that says this, instead of opening an empty log.
+
+### Supported Data
+
+- Phone GPS: latitude, longitude, speed, altitude, bearing, and horizontal dilution of precision
+- Phone accelerometer: G(x), G(y), G(z), and G(calibrated)
+- Every OBD-II and custom PID Torque logged (RPM, coolant and intake temperatures, fuel trims, O2 sensors, boost, and more), with the unit from the column name
+
+### Timestamp Handling
+
+- The time axis comes from `Device Time` (`05-Jan-2013 14:32:13.526`), which has milliseconds. `GPS Time` has 1 second resolution and is used only when `Device Time` cannot be read.
+- If the file was opened and saved in Excel, `Device Time` can become a short `mm:ss.0` clock. UltraLog still reads it and handles the hourly rollover.
+- When the phone clock steps back (time-zone change or daylight saving time), the timeline continues from the last row instead of losing data.
+
+### Missing Readings and Empty Columns
+
+Torque reads PIDs in turn, so a PID often has `-` in rows between its readings. UltraLog keeps the last reading for those rows. With "log all PIDs" the header can list more than 200 PIDs that most cars never answer; columns with no reading anywhere are hidden.
+
+### Logging Restarts
+
+When logging restarts into the same file, Torque writes the header row again, and the PID list can change. UltraLog loads every section into one log. A PID that is missing from a section keeps its last reading there.
+
+### GPS Track Map
+
+`Latitude` and `Longitude` keep their names, so the GPS Track Map works immediately.
 
 ---
 
