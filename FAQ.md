@@ -269,7 +269,7 @@ Yes. Enable **Settings → Display → High contrast** for black grounds, white 
 
 ### What is Ultra intensity?
 
-**Settings → Display → Ultra intensity** sets how much neon the interface wears, from 0 to 100. The named stops are Stealth (0), Night Drive (35, the default), Neon (70) and Ultra (100). Higher values add glow, gradients and a grid floor under the chart. It never changes your data colors or text contrast.
+The theme menu at the end of the menu bar (or **Settings → Display → Ultra intensity**) sets how much neon the interface wears, from 0 to 100. The named stops are Stealth (0, the default), Night Drive (35), Neon (70) and Ultra (100). Higher values add glow, gradients and a grid floor under the chart. It never changes your data colors or text contrast.
 
 ### What happens when I select more channels than the palette has colors?
 

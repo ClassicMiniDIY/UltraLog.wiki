@@ -156,9 +156,11 @@ Keep the cursor centered while scrubbing:
 
 Control how much neon the interface wears:
 
-1. Click the **Settings** icon (⚙️) in the activity bar
-2. In the **Display** section, drag the **Ultra intensity** slider (0-100)
-3. The named stops are Stealth (0), Night Drive (35, the default), Neon (70) and Ultra (100)
+1. Click the theme menu at the end of the menu bar (after **Help**). It shows the current level, for example **Stealth**
+2. Drag the **Ultra intensity** slider (0-100), or click a stop name under it
+3. The named stops are Stealth (0, the default), Night Drive (35), Neon (70) and Ultra (100)
+
+The same slider is also in **Settings** → **Display**.
 
 Ultra intensity only changes the look of the interface. It never changes your data colors or text contrast.
 

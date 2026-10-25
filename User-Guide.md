@@ -469,7 +469,8 @@ Visual settings and accessibility options.
 Slider: **0-100**
 
 - Controls how much neon the interface wears: glow, gradients, and at high values a grid floor under the chart
-- Named stops: **Stealth** (0), **Night Drive** (35, default), **Neon** (70) and **Ultra** (100)
+- Named stops: **Stealth** (0, default), **Night Drive** (35), **Neon** (70) and **Ultra** (100)
+- Also in the theme menu at the end of the menu bar, which shows the current level
 - Never changes your data colors or text contrast
 - Locked while High contrast is on
 
