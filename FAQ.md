@@ -87,6 +87,10 @@ UltraLog uses LTTB downsampling to handle very large files efficiently:
 
 Yes! Each file opens in its own tab. You can switch between tabs and each maintains its own channel selections.
 
+### Can I overlay two logs to compare them?
+
+Yes. In the Channels panel, choose the second log under **Compare** (or **File → Compare with…**). Channels pair by name, the second log is dashed in the same color on a shared scale, and **Log B offset** or **Align at cursor** lines the two logs up. See [Comparing Two Logs](User-Guide#comparing-two-logs).
+
 ### Why can't I load the same file twice?
 
 This is intentional to prevent confusion. If you need to reload a file:
@@ -105,7 +109,7 @@ The actual values with proper units are always shown in the legend.
 
 ### How many channels can I display at once?
 
-Up to 10 channels can be displayed simultaneously. This limit ensures the chart remains readable and maintains performance.
+Up to 10 channels can be displayed simultaneously. This limit ensures the chart remains readable and maintains performance. While you compare two logs, a pair (the same channel from both logs) counts as one.
 
 ### Why do some channel names look different than in my ECU software?
 

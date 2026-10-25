@@ -8,6 +8,7 @@ This comprehensive guide covers all features and functionality of UltraLog v3.0.
 - [Loading Files](#loading-files)
 - [Channel Selection](#channel-selection)
 - [Chart Interaction](#chart-interaction)
+- [Comparing Two Logs](#comparing-two-logs)
 - [Timeline and Playback](#timeline-and-playback)
 - [Tools Panel](#tools-panel)
 - [Settings Panel](#settings-panel)
@@ -169,6 +170,8 @@ Channels are assigned colors from the Night Drive data palette. With **Color bli
 
 When you select more channels than the palette has colors, later series repeat the colors **dashed**, then **dotted**, so every line stays distinct. Data colors follow Color blind mode only. The Ultra intensity setting never changes them.
 
+While you compare two logs, the dash shows the log instead: log A is solid and log B is dashed in the same color (see [Comparing Two Logs](#comparing-two-logs)).
+
 ---
 
 ## Chart Interaction
@@ -212,6 +215,50 @@ For each selected channel, the legend displays:
 - **Channel name** - May be normalized if Field Normalization is enabled
 - **Min/Max** - Peak values across the entire log
 - **Current** - Value at cursor position with unit symbol
+
+---
+
+## Comparing Two Logs
+
+Overlay a second log on the current tab, for example the same pull before and after a tune change, or one pull on two fuel maps. The tab's own file is log **A**; the second file is log **B**.
+
+### Choosing Log B
+
+1. Load both logs and open the tab of the first one
+2. In the Channels panel, choose the second log under **Compare**, or use **File → Compare with…**
+3. **Open file…** loads a log that is not open yet and makes it log B of the tab you asked from
+
+Choose **None** to stop comparing. Log B's channels leave the tab.
+
+### Pairs
+
+- When you pick a channel, its match from log B is added too, paired by name. With field normalization on, names are matched after normalization, so `Engine Speed` pairs with `RPM`
+- A pair has one color: log A is solid and log B is dashed
+- A pair shares one scale, so the higher peak looks higher. Without this, every channel fills its own 0-1 range and two different pulls would look the same
+- The **Log A | Log B** switch shows log B's channel list, to add a channel that only log B has
+- A card marked **not in B** has no match in log B. Computed channels are not paired
+- On a card, **×** removes that channel and the trash button removes the whole pair
+- A pair counts as one channel against the 10-channel limit
+
+### Lining the Logs Up
+
+Both logs start at 0 s. To line up two events:
+
+- **Log B offset** - seconds added to log B's times. Drag or type a value, or use −1, −0.1, +0.1 and +1 s. **Reset** sets it back to 0
+- **Align at cursor** - put the cursor on an event in log A (for example the throttle tip-in), click **Align at cursor**, then click the same event in log B on the chart. Log B moves so that point sits under the cursor. Esc cancels
+
+The timeline covers both logs, including any part of log B before log A starts.
+
+### Reading the Chart
+
+- The legend, the direct labels and the channel cards tag every series **A** or **B**; hover the tag on a card to see the file name
+- Legend values come from each log at the cursor, and stay blank where a log has no data
+- Min/Max jumps on a log B card land on the right point of the shared timeline
+- The GPS track map stays on log A, and its "Color by" lists log A's channels only
+
+### Exporting a Comparison
+
+The exported sheet draws log B dashed, tags the legend `A ·` and `B ·`, and adds a line with both file names and log B's offset.
 
 ---
 
