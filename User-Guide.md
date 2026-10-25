@@ -1,6 +1,6 @@
 # User Guide
 
-This comprehensive guide covers all features and functionality of UltraLog v2.0.
+This comprehensive guide covers all features and functionality of UltraLog v3.0.
 
 ## Table of Contents
 
@@ -13,6 +13,7 @@ This comprehensive guide covers all features and functionality of UltraLog v2.0.
 - [Settings Panel](#settings-panel)
 - [Computed Channels](#computed-channels)
 - [Exporting](#exporting)
+- [About Window](#about-window)
 - [Accessibility Features](#accessibility-features)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 
@@ -164,10 +165,9 @@ Each selected channel shows:
 
 ### Channel Colors
 
-Channels are assigned colors from a palette:
+Channels are assigned colors from the Night Drive data palette. With **Color blind mode** on, they are assigned from an 8-color Okabe-Ito palette that stays distinguishable for the common types of color vision deficiency (see [Color Blind Mode](#color-blind-mode)).
 
-- **Standard:** Blue, Orange, Green, Red, Purple, Brown, Pink, Gray, Yellow, Cyan
-- **Colorblind Mode:** Black, Orange, Sky Blue, Bluish Green, Yellow, Blue, Vermillion, Reddish Purple
+When you select more channels than the palette has colors, later series repeat the colors **dashed**, then **dotted**, so every line stays distinct. Data colors follow Color blind mode only. The Ultra intensity setting never changes them.
 
 ---
 
@@ -285,7 +285,7 @@ The tool switcher at the top of the main window has five tools:
 4. **Lambda Delay** (`Ctrl/Cmd + 4`) — see [Tuning Table Generators](Tuning-Table-Generators)
 5. **Accel Enrichment** (`Ctrl/Cmd + 5`) — see [Tuning Table Generators](Tuning-Table-Generators)
 
-The Tools panel also opens the **Analysis** window and lists the table generators with their current status.
+The Tools panel also opens the **Analysis** window, lists the table generators with their current status, and has an **Export...** button that opens the Export dialog (see [Exporting](#exporting)).
 
 ---
 
@@ -343,7 +343,8 @@ The histogram creates 2D heatmap visualizations for analyzing channel distributi
 
 **Features:**
 
-- Heat gradient from **blue (low)** to **red (high)**
+- Cells use the theme's **sequential color map** (cividis-style, low to high), not a blue-to-red heat gradient
+- **Empty cells are hatched**, so "no samples" never reads as a low value
 - **Cell statistics** on hover/click
 - **Cursor position tracking** during playback
 - Analyze data distributions and correlations
@@ -463,13 +464,32 @@ Configure display units for 8 measurement categories. Changes apply immediately 
 
 Visual settings and accessibility options.
 
-#### Colorblind Mode
+#### Ultra Intensity
+
+Slider: **0-100**
+
+- Controls how much neon the interface wears: glow, gradients, and at high values a grid floor under the chart
+- Named stops: **Stealth** (0), **Night Drive** (35, default), **Neon** (70) and **Ultra** (100)
+- Never changes your data colors or text contrast
+- Locked while High contrast is on
+
+#### Color Blind Mode
 
 Toggle: **On/Off**
 
-- Uses Wong's optimized 8-color palette
-- Designed for deuteranopia, protanopia, and tritanopia
-- Colors: Black, Orange, Sky Blue, Bluish Green, Yellow, Blue, Vermillion, Reddish Purple
+- Color blind safe data colors (Okabe-Ito, 8 colors)
+- The cividis sequential map and a blue/orange diverging map for heatmaps
+- Dashed and labelled lines
+- Stronger text contrast and a white cursor
+- See [Accessibility Features](#accessibility-features) for details
+
+#### High Contrast
+
+Toggle: **On/Off**
+
+- Black grounds, white text and outlined controls
+- Neon effects are off
+- Locks the Ultra intensity slider
 
 #### Font Size
 
@@ -477,8 +497,11 @@ Options: **S (Small), M (Medium), L (Large), XL (Extra Large)**
 
 - Scales all UI text for improved readability
 - Default: M (Medium)
-- Settings persist across sessions
 - Useful for high-DPI displays or accessibility needs
+
+#### Saved Settings
+
+Your unit, display, theme (Ultra intensity, Color blind mode, High contrast), font size, normalization and export choices are saved automatically and restored the next time you start UltraLog.
 
 #### Cursor Tracking
 
@@ -509,7 +532,7 @@ Create custom field name mappings:
 4. Click **Add**
 5. Mappings apply immediately
 
-**Note:** Custom mappings are stored in memory and reset when the application closes. Persistent custom mappings are planned for a future release.
+**Note:** Custom mappings are saved with your settings and restored the next time you start UltraLog.
 
 ---
 
@@ -740,54 +763,96 @@ UltraLog validates formulas before saving:
 
 ## Exporting
 
-### PNG Export
+### The Export Dialog
 
-Save the current chart view as a PNG image:
+Open the Export dialog from any of these:
 
-1. **File menu → Export → PNG** (or `Ctrl/Cmd + E`)
-2. Choose save location
-3. Enter filename
-4. Click Save
+- **File menu → Export...**
+- The **Export...** button in the Tools panel
+- `Ctrl/Cmd + E` (this no longer saves a PNG at once)
 
-The exported image includes:
+In the dialog:
 
-- Current chart view (with zoom/pan state)
-- Legend with channel information
-- Time axis labels
+1. Under **Format**, choose **PDF** or **PNG**
+2. Choose a theme:
+   - **Paper** - Light. The default; prints cleanly.
+   - **Graphite** - Dark, ink-saving grey.
+3. Click **Export PDF** or **Export PNG**, then choose a save location and filename
 
-### PDF Export
+UltraLog remembers your choices. The theme is remembered separately for each format.
 
-Generate a PDF document of your chart:
+Exports always use the color blind safe palette, so anyone you share them with can read them. They ignore the Ultra intensity, Color blind mode and High contrast settings.
 
-1. **File menu → Export → PDF**
-2. Choose save location
-3. Enter filename
-4. Click Save
+### What Is in an Export
+
+Every export is the same sheet:
+
+- The UltraLog lockup
+- A title (the file name or the tool name)
+- The time range, with the record and channel counts
+- The chart or table
+- A legend or color scale
+- A footer with ultralog.co, the version and the export date
+
+| Format | Size | Notes |
+|--------|------|-------|
+| PNG | 1920×1080 | Fixed size, whatever the window size |
+| PDF | A4 landscape | Vector, with real, selectable text |
+
+PDF fonts are embedded, so symbols such as − λ ° and non-Latin channel names print correctly.
+
+### What Each Tool Exports
+
+| Tool | Export contents |
+|------|-----------------|
+| Log Viewer | The visible time range of the chart |
+| Scatter Plots | Both density plots, side by side |
+| Histogram | The grid as the tool shows it: custom ranges, sample filters and minimum-hits blanking are applied |
+| Lambda Delay / Accel Enrichment | The table with values, count badges and edge labels (see [[Tuning-Table-Generators]]) |
+
+### Copy Image
+
+**Copy image** in the Export dialog copies just the chart or table to the clipboard, without the header or footer. Paste it into a document or message.
+
+---
+
+## About Window
+
+**Help → About UltraLog** shows:
+
+- The version
+- The license (AGPL-3.0)
+- Links: **Website** (ultralog.co), **Documentation**, **Source code**, **Report Issue** and **Support Development**
+- A **Check for Updates** button
 
 ---
 
 ## Accessibility Features
 
-### Colorblind Mode
+### Color Blind Mode
 
-**Location:** Settings panel → Display → Colorblind Mode
+**Location:** Settings panel → Display → Color blind mode
 
-Uses Wong's optimized palette designed for:
+Designed for deuteranopia, protanopia and tritanopia. It changes:
 
-- Deuteranopia (red-green colorblindness)
-- Protanopia (red colorblindness)
-- Tritanopia (blue-yellow colorblindness)
+- **Data colors** - An 8-color Okabe-Ito palette
+- **Heatmaps** - The cividis sequential map, and a blue/orange diverging map for signed values
+- **Lines** - Dashed and labelled, so series differ by more than color
+- **Text and cursor** - Stronger text contrast and a white cursor
 
-**Colorblind Palette Colors:**
+Series beyond the 8 palette colors repeat the colors dashed, then dotted. Status messages always show an icon plus words, never color alone.
 
-1. Black
-2. Orange
-3. Sky Blue
-4. Bluish Green
-5. Yellow
-6. Blue
-7. Vermillion
-8. Reddish Purple
+### High Contrast
+
+**Location:** Settings panel → Display → High contrast
+
+Black grounds, white text and outlined controls. The neon effects are off and the Ultra intensity slider is locked.
+
+### Ultra Intensity
+
+**Location:** Settings panel → Display → Ultra intensity
+
+Sets how much neon the interface wears, from Stealth (0) to Ultra (100). It never changes data colors or text contrast, so it is safe to turn up or down for taste.
 
 ### Font Scaling
 
@@ -800,7 +865,7 @@ Four sizes available:
 - **L (Large)** - Larger text for readability
 - **XL (Extra Large)** - Maximum size for accessibility or high-DPI displays
 
-Font size setting persists across sessions.
+Font size is saved with your other settings.
 
 ### Custom Font
 
@@ -828,7 +893,7 @@ Non-intrusive notifications appear for:
 |----------|--------|
 | `Ctrl/Cmd + O` | Open file |
 | `Ctrl/Cmd + W` | Close current tab |
-| `Ctrl/Cmd + E` | Export PNG |
+| `Ctrl/Cmd + E` | Open the Export dialog |
 | `Ctrl/Cmd + 1` … `5` | Switch tool (Log Viewer, Scatter Plots, Histogram, Lambda Delay, Accel Enrichment) |
 
 ### Playback Shortcuts

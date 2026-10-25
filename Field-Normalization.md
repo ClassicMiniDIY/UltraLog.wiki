@@ -136,9 +136,7 @@ In the Normalization Editor:
 
 ### Persistence
 
-**Important:** Custom mappings are stored in memory only and reset when UltraLog closes.
-
-Future versions may add persistent storage for custom mappings.
+Custom mappings are saved with your settings and restored the next time you start UltraLog.
 
 ---
 

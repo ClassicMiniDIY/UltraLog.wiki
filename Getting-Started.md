@@ -35,6 +35,8 @@ UltraLog v2.0 features a redesigned VS Code-style interface with an activity bar
 - 🔧 **Tools** - Scatter plot, histogram, and analysis tools
 - ⚙️ **Settings** - All application settings
 
+The app draws these as Phosphor line icons. The emoji in this guide only stand in for them.
+
 ---
 
 ## Step 1: Load a Log File
@@ -150,12 +152,31 @@ Keep the cursor centered while scrubbing:
 1. Click the **Settings** icon (⚙️) in the activity bar
 2. In the **Display** section, toggle **Cursor Tracking** ON
 
-### Enable Colorblind Mode
+### Adjust Ultra Intensity
+
+Control how much neon the interface wears:
+
+1. Click the **Settings** icon (⚙️) in the activity bar
+2. In the **Display** section, drag the **Ultra intensity** slider (0-100)
+3. The named stops are Stealth (0), Night Drive (35, the default), Neon (70) and Ultra (100)
+
+Ultra intensity only changes the look of the interface. It never changes your data colors or text contrast.
+
+### Enable Color Blind Mode
 
 For better color distinction:
 
 1. Click the **Settings** icon (⚙️) in the activity bar
-2. In the **Display** section, toggle **Colorblind Mode** ON
+2. In the **Display** section, toggle **Color blind mode** ON
+
+### Enable High Contrast
+
+For black grounds, white text and outlined controls:
+
+1. Click the **Settings** icon (⚙️) in the activity bar
+2. In the **Display** section, toggle **High contrast** ON
+
+High contrast turns off the neon effects and locks the Ultra intensity slider.
 
 ### Change Language
 
@@ -205,7 +226,7 @@ Select your preferred language:
 |----------|--------|
 | `Ctrl/Cmd + O` | Open file |
 | `Ctrl/Cmd + W` | Close current tab |
-| `Ctrl/Cmd + E` | Export PNG |
+| `Ctrl/Cmd + E` | Open the Export dialog |
 | `Space` | Play/Pause |
 | `Escape` | Stop playback |
 
@@ -244,7 +265,7 @@ Here's a typical workflow for analyzing a dyno run:
 5. **Zoom in** on the chart to examine details
 6. **Check the legend** for exact values at that point
 7. **Use histogram** - Click Tools icon → Histogram → Select RPM vs TPS to see operating range
-8. **Export** the chart as PNG for your records (Ctrl/Cmd + E)
+8. **Export** the chart as a PNG or PDF sheet for your records (Ctrl/Cmd + E)
 
 ---
 

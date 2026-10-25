@@ -220,9 +220,12 @@ sudo dnf install -y gtk3 glib2 cairo pango gdk-pixbuf2 atk
 **Problem:** Chart lines look too similar.
 
 **Solutions:**
-1. Enable **Colorblind Mode** (View → Colorblind Mode)
-2. Select fewer channels (max 10)
-3. Use channels that don't overlap
+1. Enable **Color blind mode** (Settings → Display → Color blind mode) for color blind safe colors and dashed, labelled lines
+2. Enable **High contrast** (Settings → Display → High contrast) for black grounds and white text
+3. Select fewer channels (max 10)
+4. Use channels that don't overlap
+
+Series beyond the palette's colors repeat the colors dashed, then dotted, so lines stay distinct.
 
 ---
 
@@ -289,7 +292,8 @@ sudo dnf install -y gtk3 glib2 cairo pango gdk-pixbuf2 atk
 **Solutions:**
 1. Ensure at least one channel is selected
 2. Verify the chart area shows data
-3. Try zooming to a different view before export
+3. Try zooming to a different view before export. The Log Viewer exports the visible time range.
+4. Try the other theme in the Export dialog: **Paper** (light) or **Graphite** (dark)
 
 ---
 
@@ -298,9 +302,10 @@ sudo dnf install -y gtk3 glib2 cairo pango gdk-pixbuf2 atk
 **Problem:** Error when trying to export PDF.
 
 **Solutions:**
-1. Ensure you have write permission for the save location
-2. Try a different save location
-3. Avoid special characters in filename
+1. Open the Export dialog from **File → Export...**, the Tools panel, or `Ctrl/Cmd + E`, and choose **PDF** under **Format**
+2. Ensure you have write permission for the save location
+3. Try a different save location
+4. Avoid special characters in filename
 
 ---
 
@@ -308,9 +313,9 @@ sudo dnf install -y gtk3 glib2 cairo pango gdk-pixbuf2 atk
 
 **Problem:** PNG export appears pixelated or low resolution.
 
-**Current behavior:** Export captures the current view at screen resolution.
+**Current behavior:** A PNG export is always 1920×1080, whatever the window size. Resizing the window does not change it.
 
-**Tip:** Maximize the window before exporting for higher resolution.
+**Tip:** Export a PDF instead. It is vector with selectable text and stays sharp at any zoom.
 
 ---
 
@@ -365,7 +370,7 @@ sudo dnf install -y gtk3 glib2 cairo pango gdk-pixbuf2 atk
 
 When opening a GitHub issue, include:
 
-1. **UltraLog version** (check Help → About)
+1. **UltraLog version** (check Help → About UltraLog)
 2. **Operating system** and version
 3. **Steps to reproduce** the issue
 4. **Expected behavior** vs actual behavior

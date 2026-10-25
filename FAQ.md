@@ -169,8 +169,23 @@ Yes. Click on the time display in the timeline controls and type the time in sec
 
 ### What export formats are available?
 
-- **PNG** - Image file of the chart
-- **PDF** - PDF document of the chart
+- **PNG** - 1920×1080 image of the chart or table
+- **PDF** - A4 landscape document with real, selectable text
+
+Open the Export dialog from **File → Export...**, the **Export...** button in the Tools panel, or `Ctrl/Cmd + E`. Choose the format and a theme: **Paper** (light, the default, prints cleanly) or **Graphite** (dark, ink-saving grey). UltraLog remembers your choice, with a separate theme per format. Every export is the same sheet: the UltraLog lockup, a title, the time range with record and channel counts, the chart or table, a legend or color scale, and a footer with ultralog.co, the version and the export date.
+
+Exports always use the color blind safe palette, so anyone you share them with can read them.
+
+### What does each tool export?
+
+- **Log Viewer** - The visible time range of the chart
+- **Scatter Plots** - Both density plots, side by side
+- **Histogram** - The grid as the tool shows it, with custom ranges, sample filters and minimum-hits blanking applied
+- **Lambda Delay / Accel Enrichment** - The table with values, count badges and edge labels
+
+### How do I copy the chart into a document?
+
+Click **Copy image** in the Export dialog. It copies just the chart or table, without the header or footer, to the clipboard.
 
 ### How do I export the raw data?
 
@@ -178,7 +193,7 @@ Currently, UltraLog is focused on visualization. Data export to CSV/Excel is pla
 
 ### Why is my exported image low resolution?
 
-The export captures the current window view. Maximize the window before exporting for higher resolution.
+It should not be. Exports are a fixed 1920×1080 PNG or a vector PDF, whatever the window size. If text looks small in a PNG, use the PDF, which scales without loss.
 
 ---
 
@@ -205,7 +220,7 @@ UltraLog v2.0 includes several built-in analysis tools accessible from the Tools
 5. Select grid size (10x10, 16x16, 20x20, or 25x25)
 6. Toggle between "Hit Count" and "Average Z-Value" modes
 
-The histogram shows a 2D heatmap with colors ranging from blue (low) to red (high).
+The histogram shows a 2D heatmap using the theme's color map (cividis-style, low to high). Empty cells are hatched, so "no samples" never looks like a low value.
 
 ### How do I run an analysis?
 
@@ -244,9 +259,21 @@ UltraLog uses OpenGL (via glow) for rendering, which provides hardware accelerat
 
 ## Accessibility
 
-### Is there a colorblind-friendly mode?
+### Is there a color blind mode?
 
-Yes! Enable **Settings → Display → Colorblind Mode** for Wong's optimized color palette, designed to be distinguishable for various types of color vision deficiency.
+Yes! Enable **Settings → Display → Color blind mode**. It switches to color blind safe data colors (Okabe-Ito, 8 colors), the cividis sequential map and a blue/orange diverging map for heatmaps, dashed and labelled lines, stronger text contrast, and a white cursor.
+
+### Is there a high contrast mode?
+
+Yes. Enable **Settings → Display → High contrast** for black grounds, white text and outlined controls. It turns the neon effects off and locks the Ultra intensity slider.
+
+### What is Ultra intensity?
+
+**Settings → Display → Ultra intensity** sets how much neon the interface wears, from 0 to 100. The named stops are Stealth (0), Night Drive (35, the default), Neon (70) and Ultra (100). Higher values add glow, gradients and a grid floor under the chart. It never changes your data colors or text contrast.
+
+### What happens when I select more channels than the palette has colors?
+
+Later series repeat the palette colors dashed, then dotted, so every line stays distinct.
 
 ### Can I change the font size?
 
@@ -287,15 +314,17 @@ All analytics are anonymous with no persistent identifiers. See [[Privacy]] for 
 
 ### Where does UltraLog store settings?
 
-Some settings persist across sessions:
+Your settings persist across sessions. UltraLog saves these automatically and restores them on the next start:
 
-- **Font size** - Saved to application config
-- **Computed channel library** - Saved to:
+- **Unit preferences**
+- **Display settings** - Font size, grid, cursor tracking and other display options
+- **Theme** - Ultra intensity, Color blind mode and High contrast
+- **Field normalization** - The on/off setting and your custom mappings
+- **Export choices** - The last format and the theme for each format
+- **Computed channel library** - Saved separately to:
   - Linux: `~/.config/ultralog/computed_channels.json`
   - macOS: `~/Library/Application Support/UltraLog/computed_channels.json`
   - Windows: `%APPDATA%\UltraLog\computed_channels.json`
-
-Other settings (unit preferences, colorblind mode, etc.) are currently stored in memory and reset when the application closes. Full persistent settings storage is planned for a future release.
 
 ---
 
@@ -328,7 +357,7 @@ Open an issue on [GitHub](https://github.com/SomethingNew71/UltraLog/issues) and
 
 ### What version am I running?
 
-Check **Help → About** for version information.
+Check **Help → About UltraLog** for the version, the license, project links and a **Check for Updates** button.
 
 ### How do I update UltraLog?
 

@@ -1,6 +1,6 @@
 # Tuning Table Generators
 
-UltraLog 2.15 adds two tools that mine your logs for events and turn them into tuning tables: **Lambda Delay** and **Accel Enrichment**. They sit beside Log Viewer, Scatter Plots and Histogram in the tool switcher (`⌘4` / `⌘5` on macOS, `Ctrl+4` / `Ctrl+5` elsewhere).
+UltraLog 2.15 added two tools that mine your logs for events and turn them into tuning tables: **Lambda Delay** and **Accel Enrichment**. They sit beside Log Viewer, Scatter Plots and Histogram in the tool switcher (`⌘4` / `⌘5` on macOS, `Ctrl+4` / `Ctrl+5` elsewhere).
 
 Both tools share one workflow:
 
@@ -9,7 +9,7 @@ Both tools share one workflow:
 3. Adjust the axes if your ECU table uses different breakpoints.
 4. Click **Run on current file**. The table appears in the center panel.
 5. Load more logs and click **Add current file to table** to fill sparse cells.
-6. Export as CSV, copy for paste, or export PNG/PDF.
+6. Export as CSV, copy for paste, or open the Export dialog (**Export...**, `Ctrl/Cmd + E`) for a PNG or PDF sheet.
 
 Tables are session-level, not per-file: switching tabs or tools does not lose a table. The active tab only decides which file *Run* reads.
 
@@ -17,14 +17,16 @@ Tables are session-level, not per-file: switching tabs or tools does not lose a 
 
 ## Reading a table
 
-Each cell shows the **median** of every accepted event that landed in that RPM × load cell. The small badge in the corner is the sample count, colored by confidence:
+Each cell shows the **median** of every accepted event that landed in that RPM × load cell. Cells are filled from the theme's color map (cividis-style sequential for magnitudes such as dead time, diverging for signed values such as a suggested correction), and each value is drawn in a text color chosen for contrast (on a value plate in Color blind mode and High contrast). The small badge in the corner is the sample count. Its fill style shows confidence, never a color alone:
 
 | Confidence | Rule | Display |
 |------------|------|---------|
-| Empty | no events | dark cell |
-| Low | fewer than 3 events, or spread (MAD) more than half the median | value in italics, red badge |
-| Medium | 3 or more events | amber badge |
-| High | 8 or more events with a tight spread | green badge |
+| Empty | no events | hatched cell, no badge |
+| Low | fewer than 3 events, or spread (MAD) more than half the median | dashed badge |
+| Medium | 3 or more events | outlined badge |
+| High | 8 or more events with a tight spread | solid badge |
+
+A legend under the table shows the color scale with its real range and what the badge styles mean.
 
 Empty and low cells are never interpolated. Export leaves them blank by default ("Blank low-confidence cells"); untick that to export everything.
 
@@ -143,7 +145,7 @@ If a Lambda Delay table exists in the session, each tip-in uses the matching cel
 |--------|----------|
 | CSV | Value grid, sample-count grid and spread grid with `#` comment headers; blank cells stay blank |
 | Copy for paste | Bare tab-separated value grid for tuning software |
-| PDF | Values, counts, confidence markers (`*` medium, `?` low) and axis labels |
-| PNG | Colored cells and grid lines only |
+| PDF | Export sheet (A4 landscape, selectable text): the table with values, count badges and edge labels |
+| PNG | The same export sheet at 1920×1080 |
 
-All four honour the same blanking and unit options.
+PDF and PNG come from the Export dialog (**Export...** or `Ctrl/Cmd + E`), where you choose Paper (light) or Graphite (dark). They use the color blind safe palette and the same sheet layout as every other tool; see [Exporting](User-Guide#exporting) in the User Guide. All four honour the same blanking and unit options.

@@ -20,7 +20,9 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 - **Computed channels** - Create virtual channels from mathematical formulas with time-shifting
 - **Cross-platform** - Windows, macOS, and Linux
 - **Unit conversion** - Metric/Imperial for temperature, pressure, speed, and more
-- **Accessibility** - Colorblind-friendly color palette and adjustable font sizes
+- **Night Drive theme** - One dark theme with an adjustable Ultra intensity, plus Color blind mode and High contrast
+- **Export** - One Export dialog for PNG and PDF sheets in a light Paper or dark Graphite theme
+- **Accessibility** - Color blind safe palette, High contrast mode and adjustable font sizes
 
 ## Supported ECU Systems
 
@@ -69,7 +71,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 ## Version Information
 
-- **Current Version:** 2.0.0
+- **Current Version:** 3.0.0
 - **License:** AGPL-3.0
 - **Author:** Cole Gentry
 
