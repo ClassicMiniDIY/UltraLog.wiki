@@ -216,6 +216,15 @@ For each selected channel, the legend displays:
 - **Min/Max** - Peak values across the entire log
 - **Current** - Value at cursor position with unit symbol
 
+### Values at the Pointer
+
+Move the mouse over the chart and a thin line follows the pointer, with a box listing every channel's value at that point. You do not have to click. The legend keeps the values at the cursor you clicked, so you can compare a fixed point with wherever the mouse is.
+
+- While you compare two logs, the box tags each row **A** or **B**. A dash means that log has no data at that time
+- The box moves to the other side of the pointer near the edge of the chart
+- It hides while you drag to pan, over the legend, and while Align at cursor waits for its click
+- Turn it off in **Settings → Display → Values at the pointer**
+
 ---
 
 ## Comparing Two Logs

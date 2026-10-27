@@ -124,9 +124,9 @@ These help you understand the range of data at a glance.
 
 ### How do I see the exact value at a specific time?
 
-1. Click on the chart at the desired time
-2. The legend shows the value at the cursor position
-3. For precise timing, type the time in seconds in the timeline input
+- Move the mouse over the chart: a box next to the pointer shows every channel's value at that point
+- Or click on the chart at the desired time: the legend shows the value at the cursor position
+- For precise timing, type the time in seconds in the timeline input
 
 ---
 
