@@ -11,8 +11,8 @@ Download the latest release for your platform from the [Releases page](https://g
 | Platform | Filename | Notes |
 |----------|----------|-------|
 | Windows x64 | `ultralog-windows.zip` | Windows 10/11 |
-| macOS Intel | `ultralog-macos-intel.tar.gz` | macOS 10.15+ (Catalina and later) |
-| macOS Apple Silicon | `ultralog-macos-arm64.tar.gz` | M1/M2/M3/M4 Macs |
+| macOS Intel | `ultralog-macos-intel.dmg` | macOS 10.15+ (Catalina and later) |
+| macOS Apple Silicon | `ultralog-macos-arm64.dmg` | M1/M2/M3/M4 Macs |
 | Linux x64 | `ultralog-linux.tar.gz` | Most distributions (Ubuntu, Fedora, etc.) |
 
 ---
@@ -23,7 +23,7 @@ Download the latest release for your platform from the [Releases page](https://g
 
 1. Download `ultralog-windows.zip` from the [Releases page](https://github.com/SomethingNew71/UltraLog/releases)
 2. Right-click the zip file and select **"Extract All..."**
-3. Run `ultralog-windows.exe` from the extracted folder
+3. Run `ultralog.exe` from the extracted folder (releases up to 3.1.0 named it `ultralog-windows.exe`)
 
 ### SmartScreen Warning
 
@@ -38,8 +38,16 @@ This is a one-time warning and won't appear again for this file.
 
 To run UltraLog from anywhere in the command line:
 
-1. Move `ultralog-windows.exe` to a permanent location (e.g., `C:\Program Files\UltraLog\`)
+1. Move `ultralog.exe` to a permanent location (e.g., `C:\Program Files\UltraLog\`)
 2. Add that folder to your system PATH environment variable
+
+### Updating
+
+**Help → Check for Updates** downloads the new version, closes UltraLog, replaces the `.exe` you
+started (under the same file name) and starts it again. The update needs write access to that
+file, so a copy under `C:\Program Files\` needs to be updated by hand. From 3.1.0 or older the
+in-app update can fail ("Update failed!" in a minimized window); download the new zip by hand once
+if that happens.
 
 ---
 
@@ -47,41 +55,18 @@ To run UltraLog from anywhere in the command line:
 
 ### Steps
 
-1. Download the appropriate `.tar.gz` file for your Mac:
-   - **Intel Mac:** `ultralog-macos-intel.tar.gz`
-   - **Apple Silicon (M1/M2/M3/M4):** `ultralog-macos-arm64.tar.gz`
-2. Extract the archive (double-click or use Terminal):
-   ```bash
-   cd ~/Downloads
-   tar -xzf ultralog-macos-arm64.tar.gz
-   ```
-3. Run the application: `./ultralog-macos-arm64` (or `ultralog-macos-intel`)
+1. Download the `.dmg` for your Mac:
+   - **Intel Mac:** `ultralog-macos-intel.dmg`
+   - **Apple Silicon (M1/M2/M3/M4):** `ultralog-macos-arm64.dmg`
+2. Open the DMG and drag **UltraLog** to your **Applications** folder
+3. Launch UltraLog from Applications
 
-### Gatekeeper Warning
+Releases are signed and notarized by Apple, so Gatekeeper opens them without a warning.
 
-macOS may block the application because it's from an "unidentified developer":
+### Updating
 
-**Method 1: Right-click to Open (Recommended)**
-1. Right-click (or Control-click) the extracted file
-2. Select **"Open"** from the context menu
-3. Click **"Open"** in the dialog
-
-**Method 2: System Preferences**
-1. Try to open the app (it will be blocked)
-2. Go to **System Settings** → **Privacy & Security**
-3. Scroll down and click **"Open Anyway"** next to the UltraLog message
-
-**Method 3: Remove Quarantine Attribute**
-```bash
-xattr -d com.apple.quarantine ~/Downloads/ultralog-macos-*
-```
-
-### Optional: Move to Applications
-
-For easier access:
-```bash
-mv ~/Downloads/ultralog-macos-arm64 /Applications/UltraLog
-```
+When **Help → Check for Updates** finds a new version, UltraLog downloads and opens the new DMG.
+Drag UltraLog to Applications again to replace the old copy, then restart the app.
 
 ---
 
@@ -106,6 +91,11 @@ sudo mv ultralog-linux /usr/local/bin/ultralog
 ```
 
 Now you can run `ultralog` from anywhere.
+
+**Help → Check for Updates** replaces the binary you started and starts it again, so it needs
+write access to that folder. For a copy in `/usr/local/bin`, install updates the same way you
+installed it (download, then `sudo mv`). Installs at 3.1.0 or older cannot update themselves
+("Could not find ultralog executable"): download 3.1.1 by hand once.
 
 ### Desktop Entry (Optional)
 
