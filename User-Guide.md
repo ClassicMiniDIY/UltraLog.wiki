@@ -347,35 +347,53 @@ The Tools panel also opens the **Analysis** window, lists the table generators w
 
 ### Scatter Plot Tool
 
-The scatter plot visualizes the relationship between two channels.
+The Scatter Plots tool shows two plots side by side, each placing every sample of the log at its X and Y values on a fine 512 × 512 grid. Each cell is colored by how many samples landed in it, or by the value of a third channel there.
 
 **How to use:**
 
-1. Open Tools panel → Select "Scatter Plot"
-2. Select **X-axis channel** from the dropdown
-3. Select **Y-axis channel** from the dropdown
-4. Data points are plotted showing the correlation
+1. Switch to **Scatter Plots** in the tool switcher (`Ctrl/Cmd + 2`)
+2. In the **Tool Properties** panel, set the **Left plot** and **Right plot** separately:
+   - **X Axis** and **Y Axis** - any channel of the log, including computed channels
+   - **Z Axis** - **Hits** (the default) or a channel to color the cells by
+3. Hover a cell to read its X, Y, hit count and Z value; click to pin that point. The pinned point is shown under the plot; clear it with **×**
 
-**Features:**
+**Coloring by hits:**
 
-- Real-time updates as you scrub through data
-- Zoom and pan controls
-- Cursor tracking shows current position
-- Points colored to match timeline
+With **Z Axis** set to **Hits**, each cell is colored by how many samples fall in it, on a log scale so a cell with a few samples still shows next to one with thousands. Use it to see where the engine spends its time.
+
+**Coloring by a channel:**
+
+Pick a channel for **Z Axis** (for example AFR or lambda over RPM × MAP) and each cell is colored by that channel's samples in the cell. **Cell value** chooses which statistic:
+
+| Cell value | Shows | For AFR / lambda |
+|------------|-------|------------------|
+| **Mean** | The average of the cell's samples | The typical mixture at that RPM and load |
+| **Min** | The lowest sample in the cell | The richest reading |
+| **Max** | The highest sample in the cell | The leanest reading |
+
+Unlike the Histogram's **Average Z-Value**, which averages over a coarse grid, the scatter plot keeps 512 cells per axis, so Min and Max show single lean or rich readings instead of hiding them in an average.
+
+- **Auto color range** (on by default) spans the lowest to highest cell value. Turn it off and type a fixed range (for example 0.75 – 1.25 λ or 11 – 16 AFR) to compare both plots, or two logs, on the same scale. A few extreme readings, such as a lean spike on overrun, stretch the automatic range; a fixed range keeps the colors useful.
+- Values on both sides of zero (a lambda-error computed channel, a correction %) use the **diverging** color map centered on zero; everything else uses the **sequential** map.
+- The legend under the plot names the Z channel and statistic and shows the color range.
+- A cell whose Z samples are all missing (blank, or an ECU "no reading" value) is left empty, though its samples still count as hits.
+- Values are shown as logged; unit preferences are not applied to the scatter plot axes.
 
 **Use cases:**
 
-- **AFR vs MAP** - See how AFR changes with manifold pressure
-- **Ignition vs RPM** - Visualize timing curve
-- **TPS vs Load** - Check throttle-to-load relationship
-- **Coolant Temp vs AFR** - Check cold-start enrichment
+- **AFR over RPM × MAP (Min / Max)** - Find the leanest and richest spots across the fuel map
+- **Ignition vs RPM** - Visualize the timing curve
+- **TPS vs MAP** - Check the throttle-to-load relationship
+- **Knock or EGT over RPM × load (Max)** - Find where the worst readings happen
 
-**Interpreting Results:**
+**Interpreting results:**
 
-- **Linear pattern** - Direct correlation between channels
-- **Scattered points** - No strong relationship
-- **Clusters** - Distinct operating conditions
-- **Outliers** - Potential tuning issues or sensor problems
+- **A narrow band** - A strong relationship between X and Y
+- **A wide cloud** - Little relationship
+- **Separate clusters** - Distinct operating conditions (idle, cruise, boost)
+- **Isolated cells** - Transients, or a sensor problem worth a look in the Log Viewer
+
+Scatter plots read the tab's own log, not a second log being compared in that tab.
 
 ---
 
@@ -863,7 +881,7 @@ PDF fonts are embedded, so symbols such as − λ ° and non-Latin channel names
 | Tool | Export contents |
 |------|-----------------|
 | Log Viewer | The visible time range of the chart |
-| Scatter Plots | Both density plots, side by side |
+| Scatter Plots | Both plots side by side, each colored by hits or by its Z channel, with its own color scale when the two differ |
 | Histogram | The grid as the tool shows it: custom ranges, sample filters and minimum-hits blanking are applied |
 | Lambda Delay / Accel Enrichment | The table with values, count badges and edge labels (see [[Tuning-Table-Generators]]) |
 

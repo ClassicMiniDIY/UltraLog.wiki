@@ -183,7 +183,7 @@ Exports always use the color blind safe palette, so anyone you share them with c
 ### What does each tool export?
 
 - **Log Viewer** - The visible time range of the chart
-- **Scatter Plots** - Both density plots, side by side
+- **Scatter Plots** - Both plots side by side, each colored by hits or by its Z channel
 - **Histogram** - The grid as the tool shows it, with custom ranges, sample filters and minimum-hits blanking applied
 - **Lambda Delay / Accel Enrichment** - The table with values, count badges and edge labels
 
@@ -207,7 +207,7 @@ It should not be. Exports are a fixed 1920×1080 PNG or a vector PDF, whatever t
 
 UltraLog v2.0 includes several built-in analysis tools accessible from the Tools panel:
 
-- **Scatter Plot** - XY correlation visualization between two channels
+- **Scatter Plot** - XY correlation between two channels, colored by hit count or by the mean, min or max of a third channel (e.g. AFR over RPM × MAP)
 - **Histogram** - 2D heatmap visualization with configurable grid sizes
 - **Analysis Tools** - Four categories:
   - **Filters** - Moving average, Kalman filter, signal processing

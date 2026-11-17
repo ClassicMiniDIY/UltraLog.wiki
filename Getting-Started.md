@@ -195,10 +195,9 @@ Select your preferred language:
 
 ### Use the Scatter Plot Tool
 
-1. Click the **Tools** icon (🔧) in the activity bar
-2. Select **"Scatter Plot"** from the tool selector
-3. Choose X-axis and Y-axis channels
-4. View the correlation between the two channels
+1. Switch to **Scatter Plots** in the tool switcher (`Ctrl/Cmd + 2`)
+2. In the **Tool Properties** panel, choose X-axis and Y-axis channels for the left and right plots
+3. Leave **Z Axis** on **Hits** to see where the samples are, or pick a channel (such as AFR) to color the cells by its mean, min or max
 
 ### Use the Histogram Tool
 
