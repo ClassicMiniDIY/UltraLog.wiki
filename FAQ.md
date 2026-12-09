@@ -306,6 +306,7 @@ UltraLog sends **anonymous usage analytics** to help improve the application. Th
 - App version and platform (Windows/macOS/Linux)
 - ECU type when loading files (e.g., "Haltech")
 - Feature usage (exports, tool switches, playback)
+- For a file that fails to load: its extension, its size, and the first 8 bytes of a binary file (never its name, path or contents)
 
 **What is NOT sent:**
 
