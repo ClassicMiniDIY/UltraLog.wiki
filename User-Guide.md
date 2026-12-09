@@ -8,6 +8,7 @@ This comprehensive guide covers all features and functionality of UltraLog v3.0.
 - [Loading Files](#loading-files)
 - [Channel Selection](#channel-selection)
 - [Chart Interaction](#chart-interaction)
+- [Plot Layouts](#plot-layouts)
 - [Comparing Two Logs](#comparing-two-logs)
 - [Timeline and Playback](#timeline-and-playback)
 - [Tools Panel](#tools-panel)
@@ -224,6 +225,47 @@ Move the mouse over the chart and a thin line follows the pointer, with a box li
 - The box moves to the other side of the pointer near the edge of the chart
 - It hides while you drag to pan, over the legend, and while Align at cursor waits for its click
 - Turn it off in **Settings → Display → Values at the pointer**
+
+---
+
+## Plot Layouts
+
+A plot layout saves the way you set up the Log Viewer, so you do not have to rebuild it for every log. It records:
+
+- single or stacked plot mode
+- each plot area, with its name, height and collapsed state
+- the channels in each plot
+
+### Saving a Layout
+
+1. Set up the plots and channels you want.
+2. Open the **Tool Properties** panel. Under **Plot layouts**, type a name.
+3. Click **Save** (or press Enter). A layout with the same name is replaced.
+
+### Applying a Layout
+
+1. Open a log.
+2. Under **Plot layouts**, pick the layout and click **Apply**.
+
+**Apply** replaces the channels and plots in the current tab. The message after it says how many channels it added and names the ones the log does not have. The plots still appear when a channel is missing.
+
+### How Channels Are Matched
+
+- Channels are found by name: first the exact name, then the same name in any letter case.
+- With **Field Normalization** on, a channel also matches when both names normalize to the same channel, so a layout can work across ECUs (for example `RPM` and `engine/rpm`).
+- A computed channel in a layout is added only if that computed channel is already applied to the log.
+- While you compare two logs, the layout restores log A's channels, and log B's matching channels come back paired.
+- The usual limits apply: 10 plot areas, 10 channels per plot.
+
+### Where Layouts Are Stored
+
+Layouts are saved in `plot_layouts.json` in the UltraLog settings folder:
+
+- macOS: `~/Library/Application Support/UltraLog/`
+- Windows: `%APPDATA%\UltraLog\`
+- Linux: `~/.config/ultralog/`
+
+Copy the file to move your layouts to another computer. To delete a layout, pick it and click **Delete**.
 
 ---
 
