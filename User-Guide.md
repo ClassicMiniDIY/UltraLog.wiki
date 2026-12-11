@@ -91,7 +91,7 @@ Click an icon to open that panel. Click it again to close the panel.
 
 | Extension | Format | ECU System |
 |-----------|--------|------------|
-| `.csv` | CSV text files | Haltech, ECUMaster, RomRaider, MegaSquirt, Woolich Racing Tuned |
+| `.csv` | CSV text files | Haltech, ECUMaster, RomRaider, MegaSquirt, Woolich Racing Tuned, and other delimited logs (Generic CSV) |
 | `.log` | Standard log files | Various |
 | `.txt` | Text-based log files | Various |
 | `.mlg` | MegaLogViewer binary | Speeduino/rusEFI |
@@ -130,6 +130,17 @@ After loading, the Files panel shows:
 - **Channel count**
 - **Duration**
 - **Delete button** to remove the file
+
+### Time Unit
+
+Some logs do not say whether their time column is in seconds or milliseconds. Generic CSV files, and RomRaider-style files with a bare `Time` header, are examples. When UltraLog has to guess:
+
+- the message after loading names the unit it used,
+- the file card shows **Time unit not in file: read as ...** and an **s | ms** switch.
+
+If the log's duration looks wrong by a factor of 1000, click the other unit. The log rescales at once, without a reload. Computed channels that use a time shift (for example `Boost@-0.5s`) are calculated again. When the file is compared with another log, the compare offset is set back to 0.
+
+The choice lasts until the file is closed. When you open the file again, UltraLog guesses again.
 
 ---
 

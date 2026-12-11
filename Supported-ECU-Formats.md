@@ -24,6 +24,7 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | DynamicEFI | Full Support | `.csv` | Yes (from EBL WhatsUp software) |
 | Locomotive | Full Support | `.csv` | Yes (from datalogger export) |
 | Torque Pro | Full Support | `.csv` (trackLog) | No (the app writes it while logging) |
+| Other CSV logs (Generic CSV) | Fallback | `.csv`, `.txt`, `.log` | Any delimited text log with a header row |
 | AEM | Coming Soon | - | - |
 | MaxxECU | Coming Soon | - | - |
 | MoTeC | Coming Soon | - | - |
@@ -98,6 +99,8 @@ Haltech logs store data in specific units based on the CAN protocol. UltraLog:
 - Automatically detects the channel type
 - Applies appropriate conversions
 - Displays in your preferred units via Unit Preferences
+
+**Odometer (since 3.4.0):** NSP logs the odometer in metres. UltraLog shows it in km (or miles). Before 3.4.0 the metre value was labelled km, so it was 1000 times too large. A negative value means the odometer was never set in the ECU; the change between two points is still correct.
 
 ### Min/Max Values
 
@@ -369,7 +372,10 @@ Then text formats, each by its own fingerprint:
 14. **Locomotive:** Identifies the `TimeStamp:` / `Customer:` metadata header lines
 15. **DynamicEFI:** Identifies the EBL WhatsUp `RUNTIME` column layout
 16. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
-17. **Haltech:** Looks for `%DataLog%` header (also the final fallback in the chain)
+17. **Haltech:** Looks for a `%DataLog%` header or a `Channel :` / `Type :` block
+18. **Generic CSV:** The last step. Any delimited text log with a header row that no format above claims (see [Other CSV Logs](#other-csv-logs-generic-csv))
+
+Known tune and project files are refused with a message that names them: TunerStudio `.msq`, MaxxECU `.MaxxECU-save`, DTAfast maps, MegaJolt `.mjlj`, and XML or HTML documents.
 
 You don't need to specify the format - just load the file.
 
@@ -1035,6 +1041,31 @@ When logging restarts into the same file, Torque writes the header row again, an
 ### GPS Track Map
 
 `Latitude` and `Longitude` keep their names, so the GPS Track Map works immediately.
+
+---
+
+## Other CSV Logs (Generic CSV)
+
+### Overview
+
+Since 3.4.0, UltraLog opens a delimited text log that no named format claims. It shows as **Generic CSV** (badge `CSV`). Before 3.4.0 such a file was read as a Haltech log and loaded empty.
+
+### What It Reads
+
+- **Delimiter:** comma, semicolon, tab or pipe
+- **Header row:** found in the first 50 lines, also after a short preamble
+- **Units row:** optional, directly under the header
+- **Units in the header:** `MAP (kPa)` or `MAP [kPa]` gives the channel `MAP` with unit `kPa`
+- **Time column:** by name (`Time`, `Timestamp`, `Elapsed`, ...), else the first column that always increases. `HH:MM:SS` clock times are read too.
+- **Text-only columns** are skipped
+
+### Time Unit
+
+UltraLog reads the time unit from the header (`Time (ms)`) or the units row. When the file names no unit, it reads the time as seconds and tells you so when the file loads. If the duration looks wrong by a factor of 1000, use the **s | ms** switch on the file card in the Files panel (see [User Guide: Time Unit](User-Guide#time-unit)).
+
+### When It Cannot Read a File
+
+If a file has no header row, no time column, or fewer than two data rows, UltraLog says it does not recognise the file. To ask for support for a new format, see [Requesting New Format Support](#requesting-new-format-support).
 
 ---
 
