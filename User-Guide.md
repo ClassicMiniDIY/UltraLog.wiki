@@ -738,12 +738,25 @@ Computed channels (also called virtual or math channels) allow you to create cus
 
 - Arithmetic: `+`, `-`, `*`, `/`, `^` (power)
 - Parentheses: `(`, `)` for grouping
+- Comparison: `<`, `<=`, `>`, `>=`, `==`, `!=` give 1 (true) or 0 (false) (3.6.0)
+- Logic: `&&` (and), `||` (or), `!` (not) (3.6.0)
+
+Precedence, lowest first: `||`, `&&`, comparisons, `+ -`, `* / %`, unary `- !`, `^`.
+Comparisons do not chain: write `a < b && b < c`, not `a < b < c`.
+
+**Conditions (3.6.0):**
+
+- `if(condition, a, b)` gives `a` when the condition is true, else `b`.
+- Any value that is not 0 is true. A missing reading (NaN) is never true, and `!` of a missing
+  reading is not true either, so a missing value fails a condition written either way.
+- Example: `if(RPM > 3000 && TPS > 80, AFR, 0)` shows AFR at high rpm and wide throttle, 0
+  elsewhere. `abs(TPS - TPS@-0.2s) < 2` is 1 while the throttle is steady.
 
 **Functions:**
 
 - Trigonometry: `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`
 - Hyperbolic: `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`
-- Math: `sqrt`, `abs`, `exp`, `ln`, `log`, `log2`, `log10`
+- Math: `sqrt`, `abs`, `exp`, `ln`, `log2`, `log10` (`log` is not defined: use `ln` or `log10`)
 - Rounding: `floor`, `ceil`, `round`, `trunc`
 - Comparison: `max`, `min`
 
