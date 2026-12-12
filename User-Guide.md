@@ -395,6 +395,7 @@ The tool switcher at the top of the main window has five tools:
 3. **Histogram** (`Ctrl/Cmd + 3`)
 4. **Lambda Delay** (`Ctrl/Cmd + 4`) — see [Tuning Table Generators](Tuning-Table-Generators)
 5. **Accel Enrichment** (`Ctrl/Cmd + 5`) — see [Tuning Table Generators](Tuning-Table-Generators)
+6. **Fuel Correction** (`Ctrl/Cmd + 6`) — see [Fuel Correction](Fuel-Correction)
 
 The Tools panel also opens the **Analysis** window, lists the table generators with their current status, and has an **Export...** button that opens the Export dialog (see [Exporting](#exporting)).
 
@@ -938,7 +939,7 @@ PDF fonts are embedded, so symbols such as − λ ° and non-Latin channel names
 | Log Viewer | The visible time range of the chart |
 | Scatter Plots | Both plots side by side, each colored by hits or by its Z channel, with its own color scale when the two differ |
 | Histogram | The grid as the tool shows it: custom ranges, sample filters and minimum-hits blanking are applied |
-| Lambda Delay / Accel Enrichment | The table with values, count badges and edge labels (see [[Tuning-Table-Generators]]) |
+| Lambda Delay / Accel Enrichment / Fuel Correction | The table with values, count badges and edge labels (see [[Tuning-Table-Generators]]) |
 
 ### Copy Image
 
