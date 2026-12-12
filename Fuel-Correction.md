@@ -39,7 +39,7 @@ Use **Apply** below 100 % to move part of the way and converge over a few drives
 
 ### ECU software
 
-- **Haltech NSP**: select the whole fuel table in the table view (corner to corner) and copy. NSP shows MAP axes in absolute kPa; the log shows gauge, so set the load axis unit as in step 4.
+- **Haltech NSP**: select the whole fuel table in the table view (corner to corner) and copy. UltraLog shows the log's MAP as gauge kPa; if the table's MAP axis is absolute kPa, set the load axis unit as in step 4.
 - **Link PCLink**: select the table including the axis cells and copy.
 - **TunerStudio** (Speeduino, rusEFI, MegaSquirt): open the VE table, select all cells with the axes and copy. TunerStudio puts load down the side with the highest row first; UltraLog keeps that order when it writes the table back.
 
