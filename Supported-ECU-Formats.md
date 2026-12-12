@@ -596,7 +596,7 @@ The `.lg2` file stores a channel ID for each of the 8 logger slots. UltraLog map
 |---------------|------------------|------|--------|
 | Engine Speed | RPM | RPM | Confirmed |
 | Throttle Pos | TPS | % | Confirmed |
-| AFR/Lambda | Lambda Sensor Voltage | V | Confirmed (see note) |
+| AFR/Lambda | AFR | AFR | Confirmed |
 | MAP | MAP | kPa | Confirmed |
 | Ign Adv | Ignition Advance | ° | Confirmed (see note) |
 | Inj Duration | Inj Duration | % | Confirmed |
@@ -609,8 +609,8 @@ Other channel IDs show as `Channel N (ID x)` with the raw value, or use a name t
 
 **Notes:**
 
-- **Lambda Sensor Voltage** is the K6's own lambda input in volts (0-1 V). If a wideband controller feeds that input, convert the voltage to AFR with a computed channel (see [Computed Channels](User-Guide#computed-channels)) that uses your controller's output curve.
-- **Ignition Advance** uses an offset worked out from log data (5.5° at idle, 14-17° at full boost on a turbo engine). Compare it with EM Soft for your log before you use it for tuning.
+- **AFR** is shown exactly as EM Soft shows it (9.0 to 18.0 AFR). It was checked against a full EM Soft export of one log.
+- **Ignition Advance** matches EM Soft on every row of the same export.
 - **MAP** is stored in the pressure unit the EM Soft logger was set to. UltraLog reads that setting from the `.lg2` file and shows kPa. Only the kPa and bar settings are supported; with any other setting MAP values are wrong.
 - EM Soft writes some filler records with no timestamp, which repeat the record before them. UltraLog skips them (since 3.5.1), so the log starts at 0 and the time axis stays in order. A gap in the timeline is where such records were. A record with a date more than one day after the start of the log is skipped too, so one corrupt date does not cut off the rest of the log.
 - If a log has two channels with the same name, the confirmed one keeps the plain name and the other gets its channel ID added, for example `Ignition Advance (ID 21)`.
