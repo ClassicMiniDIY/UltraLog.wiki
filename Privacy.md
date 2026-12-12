@@ -97,6 +97,27 @@ This means even PostHog cannot track you across different sessions or identify y
 
 ---
 
+## Website (ultralog.co)
+
+The website sets no cookies and writes nothing to your browser's storage. It sends one anonymous event, `site_download_clicked`, when you click a download link. The event goes to the same PostHog project as the app.
+
+| Property | Example | Meaning |
+|---|---|---|
+| `platform`, `arch` | `windows`, `x86-64` | The build you clicked |
+| `version` | `v3.5.1` | The release |
+| `asset` | `ultralog-windows.zip` | The file name |
+| `placement` | `hero`, `card`, `card-alt`, `hero-alt`, `table` | Which link on the page |
+| `page` | `/download` | The page path, without query string or anchor |
+| `detected_platform`, `detected_arch` | `windows`, `null` | What your browser reported, if anything |
+
+- The event has a random ID that exists only for that page load. It is not stored, so two visits cannot be linked.
+- PostHog creates no person profile for it.
+- PostHog is configured not to store IP addresses.
+- **No event is sent** if your browser sends Do Not Track or Global Privacy Control.
+- The website collects no page views and no other events.
+
+---
+
 ## Technical Implementation
 
 Analytics are implemented in [`src/analytics.rs`](https://github.com/ClassicMiniDIY/UltraLog/blob/main/src/analytics.rs). Events go to one background thread, which sends each to PostHog's capture API over HTTPS and ignores any error:
