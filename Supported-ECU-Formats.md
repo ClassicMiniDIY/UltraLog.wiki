@@ -24,6 +24,7 @@ UltraLog supports multiple ECU systems. This page details each format's capabili
 | DynamicEFI | Full Support | `.csv` | Yes (from EBL WhatsUp software) |
 | Locomotive | Full Support | `.csv` | Yes (from datalogger export) |
 | Torque Pro | Full Support | `.csv` (trackLog) | No (the app writes it while logging) |
+| Tactrix OpenPort 2.0 | Full Support | `.csv` (`logNNNN.csv`) | No (the logger writes it to its SD card) |
 | Other CSV logs (Generic CSV) | Fallback | `.csv`, `.txt`, `.log` | Any delimited text log with a header row |
 | AEM | Coming Soon | - | - |
 | MaxxECU | Coming Soon | - | - |
@@ -372,8 +373,9 @@ Then text formats, each by its own fingerprint:
 14. **Locomotive:** Identifies the `TimeStamp:` / `Customer:` metadata header lines
 15. **DynamicEFI:** Identifies the EBL WhatsUp `RUNTIME` column layout
 16. **Woolich Racing Tuned:** Identifies comma-delimited CSV starting with a `Log Time` column of `HH:MM:SS.mmm` timestamps
-17. **Haltech:** Looks for a `%DataLog%` header or a `Channel :` / `Type :` block
-18. **Generic CSV:** The last step. Any delimited text log with a header row that no format above claims (see [Other CSV Logs](#other-csv-logs-generic-csv))
+17. **Tactrix OpenPort 2.0:** Identifies a header row that starts with `sample,time` and a time with three decimals (`60.300`)
+18. **Haltech:** Looks for a `%DataLog%` header or a `Channel :` / `Type :` block
+19. **Generic CSV:** The last step. Any delimited text log with a header row that no format above claims (see [Other CSV Logs](#other-csv-logs-generic-csv))
 
 Known tune and project files are refused with a message that names them: TunerStudio `.msq`, MaxxECU `.MaxxECU-save`, DTAfast maps, MegaJolt `.mjlj`, and XML or HTML documents.
 
@@ -1041,6 +1043,56 @@ When logging restarts into the same file, Torque writes the header row again, an
 ### GPS Track Map
 
 `Latitude` and `Longitude` keep their names, so the GPS Track Map works immediately.
+
+---
+
+## Tactrix OpenPort 2.0 - Full Support
+
+- **File type:** `logNNNN.csv` files that the OpenPort 2.0 cable writes to its microSD card when it logs without a laptop
+- **Supported vehicles:** Any ECU your `logcfg.txt` can log through the OpenPort. Units are known for the standard Mazda MZR parameter names (MX-5 NC and similar)
+- **Features:** Time in seconds from the start of the log, the `sample` counter left out, units for the standard MZR names
+- **Available since:** UltraLog v3.5.0 (issue [#132](https://github.com/ClassicMiniDIY/UltraLog/issues/132))
+
+### Supported File Format
+
+The logger writes a row counter, the time in seconds since it powered up, and one column for each `paramname` in your `logcfg.txt`:
+
+```text
+sample,time,RPM,APP,TP,ETC_DSD_DEG,ETC_ACT_DEG,LOAD,MAF,MAP,SPARKADV,...,ECT,IAT,VSS,BARO,HIDET_SW
+0,60.300,0,0,9.41176,11.6719,0,0,0,100,10,...,0,0,0,0,0
+1,60.450,0,0,9.41176,11.6719,0,0,0,100,10,...,65,0,0,0,0
+```
+
+### How to Log with the OpenPort 2.0
+
+1. Put a `logcfg.txt` that lists the parameters to log in the root of the OpenPort's microSD card
+2. Connect the OpenPort to the car and drive. The logger writes a new `logNNNN.csv` for each session
+3. Copy the `logNNNN.csv` file from the card to your computer
+4. Load the file into UltraLog
+
+### Timestamp Handling
+
+- The `time` column is seconds since the logger powered up. UltraLog starts the log at 0, so the first row is at 0 s
+- The `sample` column only counts rows, so it is not shown as a channel
+- If the time steps back (the logger restarted into the same file), the timeline continues from the last row
+
+### Units
+
+The values are already scaled by the expressions in your `logcfg.txt`, and the file has no unit row. UltraLog adds units for these standard Mazda MZR parameter names:
+
+| Parameters | Unit |
+|------------|------|
+| `RPM` | rpm |
+| `APP`, `TP`, `FT_SHORT`, `FT_LONG` | % |
+| `ETC_DSD_DEG`, `ETC_ACT_DEG`, `SPARKADV`, `KNOCKR`, `VCT_ACT` | ° |
+| `MAF` | g/s |
+| `MAP`, `BARO` | kPa |
+| `LAMBDA_ACT`, `LAMBDA_CMD` | λ (converts to AFR if you prefer AFR) |
+| `FUEL_PW` | ms |
+| `ECT`, `IAT` | °C |
+| `VSS` | km/h |
+
+Any other parameter name loads with no unit, so the unit preferences do not convert it. If your `logcfg.txt` scales `ECT` or `IAT` to °F, or `BARO` or `MAP` to psi, UltraLog sees that the values do not fit °C or kPa and leaves the unit off. The values alone cannot tell mph from km/h, so name the parameter with its unit when you scale it: `VSS_MPH`, `ECT_F` or `BARO_PSI` gets that unit. A plain `VSS` is km/h, the ECU's own unit.
 
 ---
 
