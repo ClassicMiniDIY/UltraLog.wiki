@@ -68,6 +68,8 @@ Lambda is read **later** than the other channels, by the transport delay: from y
 
 All thresholds are in **Parameters**.
 
+**Formula filter.** Above the fuel table you can add your own condition, with the same editor and presets as the Histogram, for example `"O2 Control State" == 0` to use closed-loop samples only. A sample the formula is false for is counted as **filtered out** in the report. If the formula has an error the run does not start, so you never get an unfiltered table you think is filtered.
+
 ---
 
 ## ECU trims are folded in

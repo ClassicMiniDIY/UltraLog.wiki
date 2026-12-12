@@ -478,6 +478,7 @@ The histogram creates 2D heatmap visualizations for analyzing channel distributi
 - **Cell statistics** on hover/click
 - **Cursor position tracking** during playback
 - Analyze data distributions and correlations
+- **Formula filter** (3.6.0) - under the sample filters: keep only samples where a formula is true, with the [formula syntax](#formula-syntax), e.g. `abs(TPS - TPS@-0.2s) < 2` for steady throttle. It is combined with the range filters. **Presets** fill it in when the log has the channels: steady throttle, not in fuel cut, engine warm (70 °C, in the coolant channel's own unit), closed loop active and open loop (Haltech `O2 Control State`). An invalid formula filters nothing and shows its error in red. The export lists the filter.
 
 **Use cases:**
 
@@ -1065,7 +1066,7 @@ Non-intrusive notifications appear for:
 | `Ctrl/Cmd + O` | Open file |
 | `Ctrl/Cmd + W` | Close current tab |
 | `Ctrl/Cmd + E` | Open the Export dialog |
-| `Ctrl/Cmd + 1` … `5` | Switch tool (Log Viewer, Scatter Plots, Histogram, Lambda Delay, Accel Enrichment) |
+| `Ctrl/Cmd + 1` … `6` | Switch tool (Log Viewer, Scatter Plots, Histogram, Lambda Delay, Accel Enrichment, Fuel Correction) |
 
 ### Playback Shortcuts
 
