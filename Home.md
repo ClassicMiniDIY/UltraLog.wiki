@@ -21,7 +21,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 - **Cross-platform** - Windows, macOS, and Linux
 - **Unit conversion** - Metric/Imperial for temperature, pressure, speed, and more
 - **Night Drive theme** - One dark theme with an adjustable Ultra intensity, plus Color blind mode and High contrast
-- **Export** - One Export dialog for PNG and PDF sheets in a light Paper or dark Graphite theme
+- **Export** - One Export dialog for PNG and PDF sheets in a light Paper or dark Graphite theme, and CSV data export of the selected channels
 - **Accessibility** - Color blind safe palette, High contrast mode and adjustable font sizes
 
 ## Supported ECU Systems

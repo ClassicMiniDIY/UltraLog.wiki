@@ -175,6 +175,7 @@ Yes. Click on the time display in the timeline controls and type the time in sec
 
 - **PNG** - 1920×1080 image of the chart or table
 - **PDF** - A4 landscape document with real, selectable text
+- **CSV** - The selected channels' data as a spreadsheet (Log Viewer only)
 
 Open the Export dialog from **File → Export...**, the **Export...** button in the Tools panel, or `Ctrl/Cmd + E`. Choose the format and a theme: **Paper** (light, the default, prints cleanly) or **Graphite** (dark, ink-saving grey). UltraLog remembers your choice, with a separate theme per format. Every export is the same sheet: the UltraLog lockup, a title, the time range with record and channel counts, the chart or table, a legend or color scale, and a footer with ultralog.co, the version and the export date.
 
@@ -193,7 +194,7 @@ Click **Copy image** in the Export dialog. It copies just the chart or table, wi
 
 ### How do I export the raw data?
 
-Currently, UltraLog is focused on visualization. Data export to CSV/Excel is planned for a future release.
+In the Log Viewer, open the Export dialog and choose **CSV**. UltraLog writes the channels you have selected, computed channels included, with a `Time (s)` column. Names are as shown in the legend and values are in your display units. Choose **Full log** for every record or **Visible range** for the chart's current zoom. The file opens in Excel, Numbers, LibreOffice and Google Sheets. See [Exporting Data as CSV](User-Guide#exporting-data-as-csv).
 
 ### Why is my exported image low resolution?
 
@@ -325,7 +326,7 @@ Your settings persist across sessions. UltraLog saves these automatically and re
 - **Display settings** - Font size, grid, cursor tracking and other display options
 - **Theme** - Ultra intensity, Color blind mode and High contrast
 - **Field normalization** - The on/off setting and your custom mappings
-- **Export choices** - The last format and the theme for each format
+- **Export choices** - The last format, the theme for each format, and the CSV range
 - **Computed channel library** - Saved separately to:
   - Linux: `~/.config/ultralog/computed_channels.json`
   - macOS: `~/Library/Application Support/UltraLog/computed_channels.json`

@@ -27,7 +27,7 @@ UltraLog collects the following anonymous usage events:
 | `app_started`             | App version, platform (Windows/macOS/Linux) | Track active installations               |
 | `file_loaded`             | ECU type (e.g., "Haltech"), file size in KB | Understand which ECU formats are popular |
 | `channel_selected`        | Number of channels selected                 | Understand typical usage patterns        |
-| `chart_exported`          | Export format (PNG or PDF)                  | Track feature usage                      |
+| `chart_exported`          | Export format and tool (for example PNG, PDF, CSV or Copy image) | Track feature usage                      |
 | `file_load_failed`        | File extension, first 8 bytes of a binary file (or just `text`), file size in KB | Find the log formats people try to open that UltraLog cannot read yet |
 | `tool_switched`           | Tool name (Log Viewer, Scatter Plot, Histogram, Lambda Delay, Accel Enrichment) | Understand which features are used |
 | `playback_started`        | Playback speed multiplier                   | Track playback feature usage             |

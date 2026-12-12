@@ -322,6 +322,8 @@ The timeline covers both logs, including any part of log B before log A starts.
 
 The exported sheet draws log B dashed, tags the legend `A ·` and `B ·`, and adds a line with both file names and log B's offset.
 
+A CSV export has one row per record of log A. Log B's columns are tagged `B ·` and hold log B's nearest sample at that time, with the offset applied. A cell is empty where log B has no data.
+
 ---
 
 ## Timeline and Playback
@@ -547,7 +549,7 @@ After running an analysis, you can:
 
 - **Preview results** in the analysis panel
 - **Save as computed channel** to add to your channel list
-- **Export data** (coming soon)
+- **Export data** - save the result as a computed channel, select it in the Log Viewer and export it as CSV (see [Exporting Data as CSV](#exporting-data-as-csv))
 
 ---
 
@@ -901,7 +903,7 @@ Open the Export dialog from any of these:
 
 In the dialog:
 
-1. Under **Format**, choose **PDF** or **PNG**
+1. Under **Format**, choose **PDF** or **PNG** (or **CSV** in the Log Viewer, see [Exporting Data as CSV](#exporting-data-as-csv))
 2. Choose a theme:
    - **Paper** - Light. The default; prints cleanly.
    - **Graphite** - Dark, ink-saving grey.
@@ -941,6 +943,30 @@ PDF fonts are embedded, so symbols such as − λ ° and non-Latin channel names
 ### Copy Image
 
 **Copy image** in the Export dialog copies just the chart or table to the clipboard, without the header or footer. Paste it into a document or message.
+
+### Exporting Data as CSV
+
+In the Log Viewer, the Export dialog has a third format, **CSV**. It writes the data of the selected channels, not a picture:
+
+1. Select the channels you want in the Log Viewer (computed channels too)
+2. Open the Export dialog and choose **CSV**
+3. Under **Range**, choose:
+   - **Full log** - every record of the log
+   - **Visible range** - only the records in the chart's current zoom (the same range a PDF or PNG of the chart shows)
+4. Click **Export CSV**, then choose a save location and filename
+
+The file has:
+
+- A `Time (s)` column, then one column per selected channel
+- Channel names as the legend shows them (normalized names when field normalization is on), with the display unit, for example `Coolant Temp (°F)`
+- Values converted to your unit preferences
+- One row per record. A missing value is an empty cell
+
+The file opens directly in Excel, Numbers, LibreOffice and Google Sheets, including symbols such as ° and λ. UltraLog remembers the range you chose.
+
+A selected channel that cannot be lined up with the log's records, for example a computed channel that has not been evaluated, is left out. The message after the export tells you how many were left out.
+
+CSV is offered in the Log Viewer only. The table generators have their own CSV export (see [[Tuning-Table-Generators]]).
 
 ---
 
