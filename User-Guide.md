@@ -479,12 +479,32 @@ The histogram creates 2D heatmap visualizations for analyzing channel distributi
 - **Cursor position tracking** during playback
 - Analyze data distributions and correlations
 - **Formula filter** (3.6.0) - under the sample filters: keep only samples where a formula is true, with the [formula syntax](#formula-syntax), e.g. `abs(TPS - TPS@-0.2s) < 2` for steady throttle. It is combined with the range filters. **Presets** fill it in when the log has the channels: steady throttle, not in fuel cut, engine warm (70 °C, in the coolant channel's own unit), closed loop active and open loop (Haltech `O2 Control State`). An invalid formula filters nothing and shows its error in red. The export lists the filter.
+- **Histogram templates** (3.7.0) - save this setup and apply it to the next log; see [Histogram Templates](#histogram-templates) below.
 
 **Use cases:**
 
 - **RPM vs TPS heatmap** - Visualize where you spend time driving
 - **Boost vs RPM colored by AFR** - See AFR distribution across the boost/RPM map
 - **MAP vs Timing** - Identify timing patterns across load ranges
+
+#### Histogram Templates
+
+A histogram template (3.7.0) saves the Histogram setup, so you do not have to rebuild it for every log. It records:
+
+- the X, Y and Z channels
+- the cell mode (Hit Count or Average Z), the grid size and the custom columns and rows
+- the X and Y **Data Range**
+- **Min Hits**, the sample filters (channel, min, max, on or off) and the formula filter
+
+**To save:** set up the Histogram, open **Tool Properties**, type a name under **Histogram templates** and click **Save** (or press Enter). X and Y must be set. A template with the same name is replaced.
+
+**To apply:** open a log, pick the template under **Histogram templates** and click **Apply**. Apply replaces the Histogram setup in the current tab. The message after it says how many channels it found and names the ones the log does not have.
+
+How it matches channels is the same as for [plot layouts](#how-channels-are-matched): exact name, then any letter case, then the normalized name when Field Normalization is on. An axis whose channel is missing is left empty, and a sample filter on a missing channel is dropped. A computed channel is used only if it is already applied to the log.
+
+**A pasted table is not saved in a template.** Apply keeps the table you have pasted, with its operation and axis settings. The table is your tune, and a template that brought back an old one would compare the log with the wrong table.
+
+**Delete** needs two clicks. Templates are saved in `histogram_templates.json` in the UltraLog settings folder (the same folder as `plot_layouts.json`, listed under [Where Layouts Are Stored](#where-layouts-are-stored)). A file UltraLog cannot read is copied to `histogram_templates.json.bak` before anything is written, and a message tells you.
 
 ---
 
