@@ -4,6 +4,8 @@ UltraLog 3.6 adds a **Fuel Correction** tool. It reads your logs, keeps only the
 
 The suggestion is exact for tables whose delivered fuel is proportional to the table value: VE tables (Haltech VE mode, Link, Speeduino, rusEFI) and effective-pulse-width tables with dead time handled separately. It is not exact for a pulse-width table that includes dead time.
 
+![Fuel Correction on a Haltech log: channel roles on the left, suggested correction per cell on the right](https://raw.githubusercontent.com/wiki/ClassicMiniDIY/UltraLog/images/fuel-correction.png)
+
 ---
 
 ## What to log
@@ -36,6 +38,8 @@ Log at 20 Hz or faster. The more passes through each cell, the better: one long 
 6. Click **Copy corrected table** and paste it back into the ECU software. Or **Copy correction** for the multipliers alone (1.05 = 5 % more fuel).
 
 Use **Apply** below 100 % to move part of the way and converge over a few drives.
+
+![Suggested correction per cell. Blue means the cell is rich, orange lean. The badge in each corner shows the number of visits and the confidence; ⚠ marks a flagged cell that keeps its table value in the corrected copy](https://raw.githubusercontent.com/wiki/ClassicMiniDIY/UltraLog/images/fuel-correction-table.png)
 
 ### ECU software
 
