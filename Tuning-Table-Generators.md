@@ -2,6 +2,8 @@
 
 UltraLog 2.15 added two tools that mine your logs for events and turn them into tuning tables: **Lambda Delay** and **Accel Enrichment**. They sit beside Log Viewer, Scatter Plots and Histogram in the tool switcher (`⌘4` / `⌘5` on macOS, `Ctrl+4` / `Ctrl+5` elsewhere).
 
+Two more table tools build on the same framework: [[Fuel-Correction]] (3.6) and [[Knock-Map]] (4.0.0). Since 4.0.0 the table tools can take their table from a tune instead of a paste: see [[Tune-Tables]].
+
 Both tools share one workflow:
 
 1. Load a log and pick the tool.

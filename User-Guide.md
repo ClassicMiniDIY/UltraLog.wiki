@@ -1,6 +1,6 @@
 # User Guide
 
-This comprehensive guide covers all features and functionality of UltraLog v3.0.
+This comprehensive guide covers all features and functionality of UltraLog. It is current for version 4.0.0.
 
 ## Table of Contents
 
@@ -9,7 +9,7 @@ This comprehensive guide covers all features and functionality of UltraLog v3.0.
 - [Channel Selection](#channel-selection)
 - [Chart Interaction](#chart-interaction)
 - [Plot Layouts](#plot-layouts)
-- [Comparing Two Logs](#comparing-two-logs)
+- [Comparing Logs](#comparing-logs)
 - [Timeline and Playback](#timeline-and-playback)
 - [Tools Panel](#tools-panel)
 - [Settings Panel](#settings-panel)
@@ -182,7 +182,7 @@ Channels are assigned colors from the Night Drive data palette. With **Color bli
 
 When you select more channels than the palette has colors, later series repeat the colors **dashed**, then **dotted**, so every line stays distinct. Data colors follow Color blind mode only. The Ultra intensity setting never changes them.
 
-While you compare two logs, the dash shows the log instead: log A is solid and log B is dashed in the same color (see [Comparing Two Logs](#comparing-two-logs)).
+While you compare logs, the dash shows the log instead: log A is solid, log B is dashed and log C is dotted, in the same color (see [Comparing Logs](#comparing-logs)).
 
 ---
 
@@ -232,7 +232,7 @@ For each selected channel, the legend displays:
 
 Move the mouse over the chart and a thin line follows the pointer, with a box listing every channel's value at that point. You do not have to click. The legend keeps the values at the cursor you clicked, so you can compare a fixed point with wherever the mouse is.
 
-- While you compare two logs, the box tags each row **A** or **B**. A dash means that log has no data at that time
+- While you compare logs, the box tags each row **A**, **B** or **C**. A dash means that log has no data at that time
 - The box moves to the other side of the pointer near the edge of the chart
 - It hides while you drag to pan, over the legend, and while Align at cursor waits for its click
 - Turn it off in **Settings → Display → Values at the pointer**
@@ -265,7 +265,7 @@ A plot layout saves the way you set up the Log Viewer, so you do not have to reb
 - Channels are found by name: first the exact name, then the same name in any letter case.
 - With **Field Normalization** on, a channel also matches when both names normalize to the same channel, so a layout can work across ECUs (for example `RPM` and `engine/rpm`).
 - A computed channel in a layout is added only if that computed channel is already applied to the log.
-- While you compare two logs, the layout restores log A's channels, and log B's matching channels come back paired.
+- While you compare logs, the layout restores log A's channels, and the matching channels of the compared logs come back paired.
 - The usual limits apply: 10 plot areas, 10 channels per plot.
 
 ### Where Layouts Are Stored
@@ -280,49 +280,53 @@ Copy the file to move your layouts to another computer. To delete a layout, pick
 
 ---
 
-## Comparing Two Logs
+## Comparing Logs
 
-Overlay a second log on the current tab, for example the same pull before and after a tune change, or one pull on two fuel maps. The tab's own file is log **A**; the second file is log **B**.
+Overlay up to two more logs on the current tab, for example the same pull before and after a tune change, or one pull on two fuel maps. A tab compares up to three logs. The tab's own file is log **A**. The others are log **B** and log **C**.
 
-### Choosing Log B
+![Three logs compared in one tab](https://raw.githubusercontent.com/wiki/ClassicMiniDIY/UltraLog/images/ultralog-4-11-compare-three-logs.png)
 
-1. Load both logs and open the tab of the first one
+### Choosing Log B and Log C
+
+1. Load the logs and open the tab of the first one
 2. In the Channels panel, choose the second log under **Compare**, or use **File → Compare with…**
-3. **Open file…** loads a log that is not open yet and makes it log B of the tab you asked from
+3. Repeat to add a third log. The next free letter is used: if you remove B, C stays C and the next log you add is B
+4. **Open file…** loads a log that is not open yet and adds it to the tab you asked from
 
-Choose **None** to stop comparing. Log B's channels leave the tab.
+Choose **None** for a log to stop comparing it. Its channels leave the tab. Opening a log over the limit of three shows a message, and the file stays in its own tab.
 
 ### Pairs
 
-- When you pick a channel, its match from log B is added too, paired by name. With field normalization on, names are matched after normalization, so `Engine Speed` pairs with `RPM`
-- A pair has one color: log A is solid and log B is dashed
+- When you pick a channel, its match from every compared log is added too, paired by name. With field normalization on, names are matched after normalization, so `Engine Speed` pairs with `RPM`
+- A pair has one color. The line shows the log: log A is solid, log B is dashed and log C is dotted
 - A pair shares one scale, so the higher peak looks higher. Without this, every channel fills its own 0-1 range and two different pulls would look the same
-- The **Log A | Log B** switch shows log B's channel list, to add a channel that only log B has
-- A card marked **not in B** has no match in log B. Computed channels are not paired
+- The **Log A | Log B | Log C** switch shows the channel list of that log, to add a channel that only that log has
+- A card marked **not in B** (or **C**) has no match in that log. Computed channels are not paired
 - On a card, **×** removes that channel and the trash button removes the whole pair
-- A pair counts as one channel against the 10-channel limit
+- A pair counts as one channel against the 10-channel limit. With two compared logs the limit counts lines, because three lines per pair cost more
 
 ### Lining the Logs Up
 
-Both logs start at 0 s. To line up two events:
+All logs start at 0 s. To line up two events, use these controls for each compared log:
 
-- **Log B offset** - seconds added to log B's times. Drag or type a value, or use −1, −0.1, +0.1 and +1 s. **Reset** sets it back to 0
-- **Align at cursor** - put the cursor on an event in log A (for example the throttle tip-in), click **Align at cursor**, then click the same event in log B on the chart. Log B moves so that point sits under the cursor. Esc cancels
+- **Offset** - seconds added to that log's times. Drag or type a value, or use −1, −0.1, +0.1 and +1 s. **Reset** sets it back to 0
+- **Align at cursor** - put the cursor on an event in log A (for example the throttle tip-in), click **Align at cursor** for the log, then click the same event in that log on the chart. The log moves so that point sits under the cursor. Esc cancels
 
-The timeline covers both logs, including any part of log B before log A starts.
+The timeline covers every log, including any part of a compared log before log A starts.
 
 ### Reading the Chart
 
-- The legend, the direct labels and the channel cards tag every series **A** or **B**; hover the tag on a card to see the file name
+- The legend, the direct labels and the channel cards tag every series **A**, **B** or **C**; hover the tag on a card to see the file name
 - Legend values come from each log at the cursor, and stay blank where a log has no data
-- Min/Max jumps on a log B card land on the right point of the shared timeline
+- Min/Max jumps on a compared log's card land on the right point of the shared timeline
 - The GPS track map stays on log A, and its "Color by" lists log A's channels only
+- Scatter, Histogram and the table tools read log A. The Health report shows one report per log, in letter order. Markers and the lap reference list cover every compared log
 
 ### Exporting a Comparison
 
-The exported sheet draws log B dashed, tags the legend `A ·` and `B ·`, and adds a line with both file names and log B's offset.
+The exported sheet strokes each log by its letter, tags the legend `A ·`, `B ·` and `C ·`, and adds one line per log with its file name and offset.
 
-A CSV export has one row per record of log A. Log B's columns are tagged `B ·` and hold log B's nearest sample at that time, with the offset applied. A cell is empty where log B has no data.
+A CSV export has one row per record of log A. Columns of a compared log are tagged `B ·` or `C ·` and hold that log's nearest sample at that time, with the offset applied. A cell is empty where that log has no data.
 
 ---
 
@@ -388,7 +392,7 @@ Click the **Tools** icon (🔧) in the activity bar to open the Tools panel.
 
 ### Available Tools
 
-The tool switcher at the top of the main window has five tools:
+The tool switcher at the top of the main window has nine tools:
 
 1. **Log Viewer** (`Ctrl/Cmd + 1`)
 2. **Scatter Plots** (`Ctrl/Cmd + 2`)
@@ -396,6 +400,11 @@ The tool switcher at the top of the main window has five tools:
 4. **Lambda Delay** (`Ctrl/Cmd + 4`) — see [Tuning Table Generators](Tuning-Table-Generators)
 5. **Accel Enrichment** (`Ctrl/Cmd + 5`) — see [Tuning Table Generators](Tuning-Table-Generators)
 6. **Fuel Correction** (`Ctrl/Cmd + 6`) — see [Fuel Correction](Fuel-Correction)
+7. **Pulls** (`Ctrl/Cmd + 7`) — see [Pulls](Pulls)
+8. **Health** (`Ctrl/Cmd + 8`) — see [Health Report](Health-Report)
+9. **Knock Map** (`Ctrl/Cmd + 9`) — see [Knock Map](Knock-Map)
+
+The Log Viewer has more tools of its own in 4.0.0: [Range Statistics and Frequency View](Range-Statistics), [Find by Condition and Markers](Find-and-Markers), [Starter Views and Same Scale](Starter-Views) and [Lap Timing](Lap-Timing). The table tools can read a tune: see [Tune Tables](Tune-Tables).
 
 The Tools panel also opens the **Analysis** window, lists the table generators with their current status, and has an **Export...** button that opens the Export dialog (see [Exporting](#exporting)).
 
@@ -783,6 +792,26 @@ Comparisons do not chain: write `a < b && b < c`, not `a < b < c`.
 - Math: `sqrt`, `abs`, `exp`, `ln`, `log2`, `log10` (`log` is not defined: use `ln` or `log10`)
 - Rounding: `floor`, `ceil`, `round`, `trunc`
 - Comparison: `max`, `min`
+- Windows and power (4.0.0): `smooth`, `rate`, `accel_hp`, `aero_hp`, `roll_hp`, `lb` (see below)
+
+**Window and power functions (4.0.0):**
+
+![Formula functions in the formula editor](https://raw.githubusercontent.com/wiki/ClassicMiniDIY/UltraLog/images/ultralog-4-13-formula-functions.png)
+
+| Function | Result |
+|---|---|
+| `smooth(x, 0.5)` | Mean of `x` over a window of 0.5 seconds |
+| `rate(x, 0.5)` | Change of `x` per second, over a window of 0.5 seconds |
+| `accel_hp(speed, kg, 0.5)` | Power that accelerates the car |
+| `aero_hp(speed, cd, m2)` | Power against air drag |
+| `roll_hp(speed, kg, crr)` | Power against rolling resistance |
+| `lb(1500)` | Pounds to kg |
+
+- Windows are in seconds, so a formula gives the same answer whatever the log rate is. They are centred, so they add no delay.
+- NaN and infinite values are left out of a window, not turned into 0.
+- The power functions read a speed channel in the unit your log uses (km/h, mph, m/s, knots or ft/s). If you multiply or divide the speed first, the result is taken as km/h. On a log in another unit UltraLog asks you to convert it, for example `Speed * 1.609344`. If the log gives no unit for the channel, UltraLog tells you what to write.
+- Power is an estimate at the wheels in hp. It ignores wind, road grade and the inertia of the wheels and engine.
+- These names are functions only where a `(` follows. A channel called `rate` still works. `if` is reserved: quote a channel named `If`.
 
 **Constants:**
 
@@ -976,7 +1005,7 @@ PDF fonts are embedded, so symbols such as − λ ° and non-Latin channel names
 | Log Viewer | The visible time range of the chart |
 | Scatter Plots | Both plots side by side, each colored by hits or by its Z channel, with its own color scale when the two differ |
 | Histogram | The grid as the tool shows it: custom ranges, sample filters and minimum-hits blanking are applied |
-| Lambda Delay / Accel Enrichment / Fuel Correction | The table with values, count badges and edge labels (see [[Tuning-Table-Generators]]) |
+| Lambda Delay / Accel Enrichment / Fuel Correction / Knock Map | The table with values, count badges and edge labels (see [[Tuning-Table-Generators]]) |
 
 ### Copy Image
 
@@ -1086,7 +1115,12 @@ Non-intrusive notifications appear for:
 | `Ctrl/Cmd + O` | Open file |
 | `Ctrl/Cmd + W` | Close current tab |
 | `Ctrl/Cmd + E` | Open the Export dialog |
-| `Ctrl/Cmd + 1` … `6` | Switch tool (Log Viewer, Scatter Plots, Histogram, Lambda Delay, Accel Enrichment, Fuel Correction) |
+| `Ctrl/Cmd + 1` … `9` | Switch tool (Log Viewer, Scatter Plot, Histogram, Lambda Delay, Accel Enrichment, Fuel Correction, Pulls, Health, Knock Map) |
+| `M` | Add a marker at the cursor or on the selected range (Log Viewer) |
+| `Ctrl/Cmd + F` | Find by condition |
+| `Ctrl/Cmd + G` / `Ctrl/Cmd + Shift + G` | Next / previous place found |
+| `Shift` + drag on the chart | Select a range for the statistics |
+| `Shift` + click on the chart | Clear the range |
 
 ### Playback Shortcuts
 

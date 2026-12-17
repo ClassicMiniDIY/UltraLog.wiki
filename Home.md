@@ -17,10 +17,18 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 - **High-performance** - LTTB downsampling handles millions of data points smoothly
 - **Multiple ECU support** - Haltech, ECUMaster EMU Pro, RomRaider, Speeduino, rusEFI, AiM, Link ECU, Emerald, MegaSquirt, TunerStudio MSL, MHD Tuning, Motorsport Electronics, Woolich Racing Tuned, BlueDriver, DynamicEFI, Locomotive, RaceChrono, and Torque Pro
 - **Advanced analysis tools** - Histogram, scatter plot, signal filters, statistical analysis, AFR tools
-- **Computed channels** - Create virtual channels from mathematical formulas with time-shifting
+- **Computed channels** - Create virtual channels from mathematical formulas with time-shifting, smoothing windows and power functions
+- **Log compare** - Overlay up to three logs (A, B and C) in one tab, each with its own offset
 - **Cross-platform** - Windows, macOS, and Linux
 - **Unit conversion** - Metric/Imperial for temperature, pressure, speed, and more
 - **Night Drive theme** - One dark theme with an adjustable Ultra intensity, plus Color blind mode and High contrast
+- **Range statistics and frequency view** - Shift+drag a range for Min, Mean, Max and Change, then see the spectrum of one channel ([[Range-Statistics]])
+- **Find and markers** - Step through the places where a formula is true, and keep notes on a log ([[Find-and-Markers]])
+- **Starter views and Same scale** - Ready-made plots from your log's channels, and one range for a value and its target ([[Starter-Views]])
+- **Pulls (virtual dyno)** - Full-throttle pulls over RPM with estimated wheel power and torque ([[Pulls]])
+- **Health report** - Checks every log when it opens and lists the places worth a look ([[Health-Report]])
+- **Table tools** - Lambda delay, accel enrichment, [[Fuel-Correction]] and [[Knock-Map]], with tables read from a tune ([[Tune-Tables]])
+- **Lap timing** - Start/finish line, lap and sector times, delta to a reference lap ([[Lap-Timing]])
 - **Export** - One Export dialog for PNG and PDF sheets in a light Paper or dark Graphite theme, and CSV data export of the selected channels
 - **Accessibility** - Color blind safe palette, High contrast mode and adjustable font sizes
 
@@ -71,7 +79,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 
 ## Version Information
 
-- **Current Version:** 3.0.0
+- **Current Version:** 4.0.0
 - **License:** AGPL-3.0
 - **Author:** Cole Gentry
 
