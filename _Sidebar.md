@@ -23,6 +23,7 @@
 - [[Find-and-Markers]]
 - [[Starter-Views]]
 - [[Tune-Tables]]
+- [[Claude-and-MCP]]
 
 ### Support
 

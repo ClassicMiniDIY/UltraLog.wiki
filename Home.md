@@ -29,6 +29,7 @@ UltraLog is a high-performance, cross-platform desktop application for viewing a
 - **Health report** - Checks every log when it opens and lists the places worth a look ([[Health-Report]])
 - **Table tools** - Lambda delay, accel enrichment, [[Fuel-Correction]] and [[Knock-Map]], with tables read from a tune ([[Tune-Tables]])
 - **Lap timing** - Start/finish line, lap and sector times, delta to a reference lap ([[Lap-Timing]])
+- **Claude and MCP** - Claude can read your logs, run every analysis and drive the app through the built-in MCP server ([[Claude-and-MCP]])
 - **Export** - One Export dialog for PNG and PDF sheets in a light Paper or dark Graphite theme, and CSV data export of the selected channels
 - **Accessibility** - Color blind safe palette, High contrast mode and adjustable font sizes
 
